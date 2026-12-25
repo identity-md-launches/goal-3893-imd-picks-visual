@@ -1,6 +1,6 @@
 # Track Record and accounting
 
-The integration layer must set `data-page="record"` or `data-page="admin"` on `main#main` and `data-page="home"` on the homepage. Load `web/src/redesign/record.css` with the shared tokens. No additional TSX attributes are required. An optional `data-record-status` on both RecordReadStatus wrappers would let the homepage selector stop relying on the preceding link.
+`main#main` carries `data-page="record"`, `data-page="admin"` or, on the homepage, `data-page="home"` (`web/src/main.tsx:325`). `web/src/redesign/record.css` loads with the shared tokens through `index.ts`. No additional TSX attributes are required.
 
 ## Scope
 
@@ -10,14 +10,24 @@ The integration layer must set `data-page="record"` or `data-page="admin"` on `m
 - Within record/admin `#main`, chart figures use `--rd-data`; the chart rules are deliberately scoped away from homepage metrics and report-owned ranking/pick cards. Bars pair each name and value with a full track. Aligned tier bars preserve equal track lengths. Compare uses solid and outlined fills with explicit labels, scoped to `.cmp-row` containing `.bar-t` to exclude Top Picks. Calibration uses outlined circles with the original sample-size caption and dashed diagonal. Net profit uses a solid line and dashed zero reference. Empty charts show the original message on a plain inset. Data widths, SVG coordinates and accessible names are untouched.
 - Screen styles only. Width and chevron transitions require no motion preference. Shared controls, cards, tables, dialogs, navigation, report panels and print styles stay with their respective owners.
 
+## Rules that depend on other layers
+
+- `info.css` draws a state icon in every direct `.note` child of `main`. The failed-read alert keeps a 2.75rem start gutter for it.
+- `summary` inherits through the internal slot of `details`, so `border-radius: inherit` gives 0. The Advanced metrics bar states its own radius.
+- The page wraps text anywhere. Tables opt out and scroll in `.mkt-wrap`.
+- Headings in Hindi, Thai, Japanese, Chinese and Russian drop the negative tracking and use a 1.3 line height, as in `base.css`.
+
 ## Preview
 
-[Record at 390](../screenshots/record/record-390.png) · [1440](../screenshots/record/record-1440.png)
-[Restricted admin at 390](../screenshots/record/admin-390.png) · [1440](../screenshots/record/admin-1440.png)
-[Economy tier chart at 390](../screenshots/record/tiers-390.png) · [1440](../screenshots/record/tiers-1440.png)
+Captured from the production build with the full layer.
 
-The checked-in screenshots use the existing app shell and genuine states: Record shows the real failed read with advanced metrics expanded; Admin shows the disconnected gate; the chart crops use the existing Economy tier JSX and app price/split functions. External requests were blocked, so no operator session or live history was available. Browser replay was not available in this run; screenshots are archive provenance, not a new integrated browser capture.
+| State | 390 | 768 | 1440 | Data |
+| --- | --- | --- | --- | --- |
+| Record, all panels open | [390](../screenshots/record/record-390.png) | [768](../screenshots/record/record-768.png) | [1440](../screenshots/record/record-1440.png) | Live public read of 2026-12-25, replayed |
+| Record, failed read | [390](../screenshots/record/record-failed-390.png) | [768](../screenshots/record/record-failed-768.png) | [1440](../screenshots/record/record-failed-1440.png) | Genuine error, external requests blocked |
+| Admin, disconnected gate | [390](../screenshots/record/admin-390.png) | [768](../screenshots/record/admin-768.png) | [1440](../screenshots/record/admin-1440.png) | Genuine gate |
+| Economy tier chart (crop) | [390](../screenshots/record/tiers-390.png) | [768](../screenshots/record/tiers-768.png) | [1440](../screenshots/record/tiers-1440.png) | App price constants; scratch build, no live route without the operator |
 
-## Integration change
+Also: [Hindi at 390](../screenshots/record/record-hi-390.png) and [reading state at 768](../screenshots/record/record-loading-768.png).
 
-The only source change is `web/src/redesign/record.css`. Chart, bar, SVG and comparison selectors now require `main[data-page="record"]` or `main[data-page="admin"]`; this keeps the record treatment out of homepage metrics and report-owned ranking/pick cards while preserving the original chart geometry, labels, accessible names and data-bound widths. No application text, props, state, handlers, routes or data logic changed.
+The direct ESPN endpoint refused the capture machine (HTTP 403), so more events are pending in these pictures than a normal visitor may see. Do not quote their figures as the site's performance.

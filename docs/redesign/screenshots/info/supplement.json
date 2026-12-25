@@ -1,0 +1,63 @@
+{
+  "record": {
+    "route": "#/record",
+    "paddingLeft": "20px",
+    "icon": {
+      "x": 35,
+      "y": 325.884375,
+      "width": 14,
+      "height": 14
+    },
+    "firstCharacter": {
+      "x": 39,
+      "y": 326.484375,
+      "width": 11,
+      "height": 20
+    },
+    "horizontalOverlap": 10,
+    "verticalOverlap": 13.399999999999977
+  },
+  "requestRadioLabels": [
+    {
+      "text": "Find the strongest supported market",
+      "width": 320,
+      "height": 44
+    },
+    {
+      "text": "Review my exact market and selection",
+      "width": 320,
+      "height": 44
+    }
+  ],
+  "headingFonts": [
+    {
+      "lang": "hi",
+      "fonts": [
+        {
+          "familyName": "Noto Sans Devanagari",
+          "postScriptName": "NotoSansDevanagari-Regular",
+          "isCustomFont": true,
+          "glyphCount": 15
+        },
+        {
+          "familyName": "Archivo SemiBold",
+          "postScriptName": "ArchivoSemiBold-Regular",
+          "isCustomFont": true,
+          "glyphCount": 4
+        }
+      ]
+    },
+    {
+      "lang": "th",
+      "fonts": [
+        {
+          "familyName": "Noto Sans Thai",
+          "postScriptName": "NotoSansThai-Regular",
+          "isCustomFont": true,
+          "glyphCount": 13
+        }
+      ]
+    }
+  ],
+  "note": "Read-only geometry and actual browser font measurements; no application changes."
+}

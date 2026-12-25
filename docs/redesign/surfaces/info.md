@@ -1,57 +1,82 @@
-# Info surface — integrated layer revision
+**Info surface — final browser review, look-v3**
 
-Input: `8046c09087a68626f59f2b1fe87b3dbb329ed4c4`. Application change: `web/src/redesign/info.css` only. No component, copy, route, data, logo, dependency or configuration changes.
+Input: `c7f8eb93ba6a5561b787c2ac3f876039e353f4cf`. Application edit: seven added lines in `web/src/redesign/info.css`, fixing the six undersized inline links in the information document. The existing design was retained wherever browser review found no defect.
 
-All 14 redesign sheets were inspected with their existing components before editing. The actual application continues to import `web/src/redesign/index.ts`; its complete Vite CSS output was used for the checks. No replacement shell or isolated info stylesheet was used as application evidence.
-
-## Appearance and boundaries
-
-| Area | Revision |
+| Page/state reviewed at 390, 768 and 1440 px | Found and changed |
 | --- | --- |
-| `#/how`, `#/safe` | Retain midnight/mint, Archivo and ruled document sections, with marginal headings from 1000 px. The existing alias already resolves to `data-page="how"`; no attribute change is needed. Heading rules now target the document's own section headings. Long headings can wrap. |
-| Tutorial | Keep the seven live steps, original actions, counts, `aria-current`, and CSS numbers on the existing hidden pips. Increase the current action's minimum height to 44 px. Allow long step/status labels and actions to wrap. |
-| Languages | Reset tracking and word spacing for Hindi/Thai/Japanese/Chinese document and gate headings; include tutorial h3s and the How page's tier caption. Latin headings use gentler tracking. French and Hindi text changes were checked through the existing language selector in a DOM harness; glyph layout was not rendered. |
-| Private-report gate | A solid midnight panel with a mint edge, a restrained display heading and a separate privacy disclosure. Scope: `main[data-page="research"] > .card.gate`. It no longer shares an empty-state dashed outline. Preserve the existing connection action and all privacy text. |
-| Generic notices | Only direct notices in `main`, `.games`, and `.slip` receive the info panel/icon treatment. Explicitly exclude `.mlb-board` and `.recovered-status`. Use low-specificity `:where()` contexts so surface rules win. State-specific icon shapes, text and borders remain distinct. |
-| Protected notices | No info notice rules match checkout/wallet/swap sheets, research forms, Swarm status/wizard/job panels, recovered details, or report boards/text. Their colors, rails and pseudo-elements remain owned by their partials. |
-| Failures and empty states | Confine inline error icons to `.load-fail > .err-text`, not arbitrary field errors. Keep Retry and empty-state actions at least 44 px tall with wrapping. Shared empty cards use low specificity. Empty charts belong entirely to `record.css`. |
-| Loading | Retain skeleton bars and transform-only sweep, with low specificity so event/home sizing and backgrounds prevail. Sweep and status pulse exist only for `prefers-reduced-motion: no-preference`; the full legacy layer also has an important universal reduced-motion reset. Loading dots apply only to direct main status paragraphs. |
+| `#/how`: seven disconnected tutorial steps; payment tiers; disclosures; limitations; responsible-play sections | Reading order, numbered rail, wrapping and current action remain intact. Six disclosure/help/credit links measured only 17–20 px tall before the fix. Added one screen-only selector for non-button links, giving each a 44 px minimum width/height with block padding and wrapping. No other layout restyled. |
+| `#/safe` | Existing alias resolves to the same How document; it is not a separate component. Same six targets fixed. The help links keep their destinations and keyboard order. |
+| How document in French, Hindi and Thai | Actual language selector used; long section labels and tutorial statuses wrap at every width. Hindi/Thai headings use normal tracking and 1.4 line height. Browser font inspection confirms the bundled Noto Devanagari/Thai faces. No new typography change needed. |
+| Disconnected `#/r/…/26530964` gate; EN/HI/TH | Heading, action and full privacy disclosure fit every width. Connect action is 44 px tall, focused but never activated. No report content appears. Existing gate rules left intact. |
+| `#/picks`: empty selection | Genuine empty card and Browse sports action reviewed; action navigates to Sports. Desktop's original empty selection panel remains. No CSS change permitted or made here. |
+| `#/request`: blank form and empty request | Genuine empty draft reviewed. Existing market radio labels are 44 px tall even though radio circles are 18 px; disclosure toggles work without submitting. Async loading/transport-error states do not occur for this blank local form; no artificial form error introduced. No CSS change. |
+| `#/mine`: disconnected prompt and empty saved selections | Genuine wallet prompt, empty saved list, privacy copy and notification state reviewed. Connected customer loading/error/history requires a wallet and was not exercised. No CSS change. |
+| `#/record`: pending Ethereum read and failed read | Real pending and error handlers captured using held/disconnected transport. No accuracy or false zero rendered. Retry re-enters loading. Existing error icon overlaps the first letter; documented below, left untouched under the shared-rule freeze. A completed empty history/chart was not fabricated. |
+| `#/sports/NHL`: pending and unavailable schedule | Real Loading more schedules and Schedule unavailable states captured; controls and Retry remain usable. Browser also observed this unavailable state without interception during the initial review; that observation does not establish provider-wide downtime. The 24 px delivery-help tooltip misses the goal's 44 px target. No CSS change on this page. |
+| Bundled recovered report, supplemental 390 px regression | Original archive opens with Preliminary, unverified status; Recovery details opens. Source is named below. No new report styling claim, PDF export or report content change. |
 
-Every info rule remains under `@media screen` and an application-root context. Report printing and detached PDF frames are outside these changes. Gold is not introduced; sport accents and existing state tokens remain intact. No image or runtime asset was added.
+**Selector boundary**
 
-## Validation and its limits
+Only `#root main[data-page="how"] a:not(.btn)` was added, at `web/src/redesign/info.css:32`. Both requested information URLs resolve to that existing attribute. The rule stays inside `@media screen`; no print rule changed.
 
-Both input and edited trees were built before running the same full web test command, with the same installed dependencies and default build settings:
+Selectors intentionally left alone:
 
-| Command, from `web/` | Input | Edited |
+- `main[data-page="how"]` document grids, section headings, `.dots`, `.tier-table`, `.sec-head`, `.tut`, `.tut-step`, `.pip`, `.done`, `.now` and script-specific `:lang()` rules: browser evidence showed readable wrapping and intact tutorial structure, so no restyle was justified.
+- `main[data-page="research"] > .card.gate` and its heading, paragraphs, disclosure, button and language selectors: all reviewed disconnected cases fit and passed target/contrast/focus checks.
+- `:where(#root main, #root .games, #root .slip) > .note…`, their `.ok/.warn/.err` variants and pseudo-elements, and exclusions for `.mlb-board`/`.recovered-status`: frozen because they reach other surfaces under review.
+- `:where(#root) .load-fail…`, `:where(#root main) .card.empty…`, `.skeleton`, `.game.skeleton`, direct-main `[role="status"]` paragraphs, and both motion/keyframe blocks: frozen for the same reason. From the Notices comment through EOF, source is byte-identical to the supplied trunk. This includes the record icon collision; no compensating rule was added.
+- Headers, footer, photos, logos, checkout, sports cards, request controls, report views and all other partials: outside this item's edits. Components, copy, props, handlers, routes, data, dependencies and configuration remain unchanged.
+
+**Browser evidence**
+
+Measured in Chromium 161.0.8219.4 against the actual production `dist/` and complete redesign layer, loaded through the unmodified `web/src/redesign/index.ts`:
+
+- 56 pixel-identical browser captures (55 lossless WebP, one PNG) at 390×844, 768×1024 and 1440×1000 CSS px, device scale 1. Full-document captures start at scroll 0; the three focus captures are viewport images. No shell substitution, pixel alteration or event/customer/price fabrication.
+- Every main-content link/action in the How/Safe document is at least 44×44 px at all three widths, including EN/FR/HI/TH. Gate action is also 44 px tall. All document `scrollWidth` measurements equal viewport width for these pages.
+- Computed foreground/solid-background WCAG contrast is at least 8.42:1 for sampled information/gate text and labels; the primary button is 11.73:1. These are browser-computed solid-color measurements, not a pixel audit of photography/gradients on other surfaces.
+- Axe WCAG A/AA reports zero violations in How's main at every width, but leaves 52 color-contrast nodes incomplete per width. The computed-color measurements and screenshots supplement that incomplete automation; this is not a claim of complete accessibility certification.
+- Keyboard Tab/Shift+Tab checks show a 2 px white outline on tutorial/gate primary actions and a 2 px mint outline on the NCPG link, all with 2 px offset. No wallet action or external install link was activated.
+- At 390 px, actual `prefers-reduced-motion: reduce` gives zero active animations on How and the gate. EN/HI/TH also fit after root text size is enlarged to 200%; these captures explicitly are not native browser zoom. No new animation was added.
+- 28 browser assertions/check records complete with zero page errors: tutorial structure/targets/contrast, scoped axe audit, keyboard focus, empty-picks navigation, request radio disclosure, Retry behavior, and the named recovered archive.
+
+The browser JSON includes per-screenshot route, viewport, data source, controls, computed text colors, overflow and motion observations. Shared-page image/gradient contrast values in that raw JSON are diagnostic only and were not asserted as conformance.
+
+| Command / workflow | Before | After / outcome |
 | --- | --- | --- |
-| `npm run typecheck` | exit 0 | exit 0 |
-| `npx --no-install vite build` | exit 0 | exit 0 |
-| `node --test tests/*.test.mjs` | exit 1; 549 pass / 52 fail / 0 skip | exit 1; 549 pass / 52 fail / 0 skip |
+| `npm ci --prefix web --cache test/scratch/info/npm-cache` | exit 0 | 254 packages installed; lockfile/source unchanged. Existing audit summary: 5 moderate, 6 high, 1 critical. No dependency update applied. |
+| `npm run typecheck --prefix web` | exit 0 | exit 0 |
+| From `web/`: `npx --no-install vite build` | exit 0 | exit 0; complete layer built; existing large-chunk warning retained. |
+| From `web/`: `TMPDIR=<checkout>/test/scratch/info/tmp node --test tests/*.test.mjs` | exit 1; 549/52 of 601 | exit 1; 549/52 of 601. New failing tests: **none**. |
+| `node test/scratch/info/compare.mjs` | n/a | exit 0; exact failure name/location/error comparison and byte-identical shared-rule suffix. |
+| Playwright production evidence harness | n/a | final exit 0; 56 screenshots, 28 check records, zero page errors. Earlier harness assumptions corrected; see command ledger. |
+| Supplemental browser geometry/font harness | n/a | exit 0; real Noto glyph faces, 44 px request radio labels, measured record icon collision. |
+| `git diff --check` | n/a | exit 0 |
 
-All 52 failing test names and locations match; zero new or resolved failures. This is a measured comparison, not a waiver of those failures. The result artifact lists them. Vite retains its existing large-chunk warning.
+Source CSS grows 14,283 → 14,645 bytes (+362). Vite reports emitted CSS 285.30 → 285.47 kB; gzip 55.66 → 55.68 kB. The final compressed CSS transfer measured locally is 55,684 bytes. These measurements concern local assets, not production loading speed. Browser-only Playwright/axe downloads, caches, Vite output and disposable harnesses stay in ignored scratch/dependency/output paths and are not submitted.
 
-Non-rendering checks in disposable `test/scratch/info/`:
+**Data provenance and screenshots**
 
-- Seven integrated DOM checks pass using the actual compiled application and complete compiled CSS. They cover layer presence, `#/how`, `#/safe`, seven tutorial steps and unchanged links, existing EN/FR/HI language control, the disconnected private gate, empty My Picks → Browse sports navigation, the existing empty research-request form, and the historical recovered report's four cards and Recovery details control.
-- The DOM harness serves the actual bundled files from disk and rejects external fetches. Its hash navigation and language changes are programmatically exercised controls, not browser keyboard or layout evidence. No wallet provider is attached or selected. No payment or research submission is performed.
-- The historical report is `web/public/recovered/2ca87b37-1f36-4fad-a9c5-abc236b42cdf/`, recovered on 2026-12-02 for four NHL events on 2026-12-04. It remains labelled preliminary/unverified by the application. This is archive replay, not live customer activity.
-- Static selector checks protect 26 representative heading/status targets, including the actual recovered-status notice. The previous stylesheet matched 18 of them; the edited stylesheet matches none. These structural probes contain no customer data. Six generic targets still receive their shared styles, and all 13 How headings receive the Hindi tracking reset.
-- All info animations are guarded by the motion preference. Declared-token contrast calculations include disclosure text 8.42:1 on the gate, notice text 14.97:1 on the raised panel, error text 8.63:1 on ink, and button text 11.73:1 on mint. These are nominal palette calculations, not a rendered contrast audit.
+The gate uses the real request `0x2e341e897474621ea0d35169e4af117a7795c1d37765cc3d55ab5d3968d50c77` from block 26530964. Tenderly and MEV Blocker returned the same Requested event and transaction; no address, request id or block was invented. [Public source record](../screenshots/info/sources.json). The recovered-report regression replays only `web/public/recovered/2ca87b37-1f36-4fad-a9c5-abc236b42cdf/`, recovered 2026-12-02 for NHL events on 2026-12-04; its original Preliminary, unverified status remains visible.
 
-CSS source: 11,334 → 14,283 bytes (+2,949; gzip +394). Complete emitted CSS: 260,509 → 262,862 bytes (+2,353; gzip +208). No production dependencies, application assets or JavaScript changed.
+Every screenshot's path, route, viewport and data source is listed in the [screenshot README](../screenshots/info/README.md), with the literal data in [evidence.json](../screenshots/info/evidence.json). [Command ledger](../screenshots/info/commands.md) and [all 52 baseline failures](../screenshots/info/regressions.json).
 
-## Browser evidence and outstanding review
+**Open findings**
 
-Chromium installation succeeded after moving its temporary download directory into scratch, but both headless shell and full Chrome exit with `SIGTRAP` before a page opens. Firefox installation succeeded but startup exits 255 with “Couldn't find the application directory.” No page was rendered or captured. A local Vite preview announced `http://127.0.0.1:4173/#/how`; a separate reachability check was rejected because sandbox policy blocks local/private addresses. This is not a reachable public preview.
+| Severity | Open finding | File and line | Evidence / disposition |
+| --- | --- | --- | --- |
+| P2 | Track Record error icon obscures the first character | `web/src/redesign/info.css:155`; `web/src/redesign/record.css:62` | The unchanged generic icon occupies x=35–49 while the first glyph starts x=39; measured overlap is 10 px horizontally and 13.4 px vertically at 390 px. Also visible at 768/1440. Record's 20 px left padding overrides the icon gutter. Frozen shared selectors; deferred to coordinated record/status ownership. |
+| P2 | Sports delivery-help tooltip has a 24×24 px target | `web/src/styles.css:837` | Measured on NHL at all three widths; below this goal's 44 px target. Sports/legacy styles are outside scope. |
+| P1, pre-existing | 52 baseline regression failures | Exact test file/line in the failure table and `regressions.json` | 549 pass / 52 fail before and after; same 52 names and locations, zero new or resolved failures. Missing contract files, Node TS imports and historical assertions remain out of scope. |
+| P2, pre-existing | Main bundle exceeds Vite's 500 kB warning threshold | `web/src/main.tsx:1` (entry/import graph) | Both builds warn; main JS is reported as 2,246.66 kB / 829.95 kB gzip. No JS source changed. Real production/network performance remains untested. |
 
-The ten old 390/1440 screenshots were isolated-shell evidence and have been removed (2,408,382 bytes). See [screenshot status](../screenshots/info/README.md). There are no new screenshots. Required 390/768/1440 px, 200% zoom, real font/contrast/overflow, reduced-motion rendering, and focus/keyboard checks remain **untested**, as do live event selection, live research, and checkout interaction in a real browser. Printed output was not visually checked.
+Untested: connected/wrong-wallet/private ownership-check states, authenticated customer history, live event selection, research submission, checkout interaction/transactions, native browser zoom, printed/PDF appearance, other browsers, physical devices and public-site performance. No wallet was connected, no signature requested, no request submitted and no payment made. No synthetic customer, event, price, API response or completed empty performance record was created. The bundled archive is replay evidence only.
 
-Outstanding ownership:
+Loading/failure evidence uses real application handlers with browser-held requests followed by `internetdisconnected`; it does not claim that public services are globally offline. The initial unforced NHL observation was the browser's own unavailable state.
 
-- **P1 — visual acceptance blocked:** this surface and integrated layout need browser review; owner `web/src/redesign/info.css` with the full redesign layer. The browser failures are infrastructure findings, not a demonstrated application defect.
-- **P1 — existing failing regression suite:** owners are the files listed in the result's failure table. Missing contract artifacts, Node extensionless-module imports and existing assertion mismatches remain outside this CSS item.
-- **P2 — recovered route styling hook:** `web/src/redesign/swarm.css` has `main[data-page="recovered"]` selectors, but `web/src/main.tsx` resolves that route to `data-page="research"`. Confirmed by the DOM route check; those particular Swarm selectors cannot match. Left to the Swarm owner.
-- **P2 — existing bundle size warning:** `web/src/main.tsx` and its dependency graph still produce a main chunk above Vite's 500 kB threshold. Loading/paint performance was not measured; this item adds 208 gzip bytes to the compiled CSS.
+The isolated local preview URL used was `http://127.0.0.1:4173/#/how` (also `#/safe` and the routes in the manifest). Server and browser ran within the same command/runtime. A server in a separate command was not reachable from the browser (`ERR_CONNECTION_REFUSED`), so these are local capture URLs, not a hosted public preview. Preview servers were closed after capture. Reopen with `cd web && npx --no-install vite preview --host 127.0.0.1 --port 4173 --strictPort` after building. Nothing was merged or deployed.
 
-No other worker's changes were present or tested. No merge or deployment was performed. The supplied checkout's Git metadata is read-only; a separate `look-v2-info` review branch was created in scratch, while deliverable edits remain in the assigned checkout paths. The scratch commit also failed with `Author identity unknown`; no new commit or author/configuration change was made.
+The supplied checkout's Git metadata is read-only: ordinary `git switch -c look-v3-info` exits 128. A separate `look-v3-info` review branch was initialized in disposable scratch Git metadata; source changes remain in the assigned working tree for the contributor network to collect. Base commit above identifies the reviewed starting point. No remote branch, merge or deployment is claimed.
+
+**Evidence packaging repair**
+
+All 56 original browser captures remain available via the updated screenshot manifest: 55 lossless WebP files and one PNG. Original dimensions and every decoded RGBA byte match. Only delivery encoding and JSON whitespace changed; all browser measurements, checks, sources, open findings and limitations remain. The stylesheet was unchanged in this repair. Image bytes: 14,595,058 → 6,585,193. Original/delivered file hashes and RGBA hashes are recorded per image in `evidence.json`; see `commands.md` for the final audit and corrected scratch experiments.

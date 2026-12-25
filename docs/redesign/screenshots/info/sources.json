@@ -1,0 +1,23 @@
+{
+  "kind": "read-only public Ethereum log, not a fabricated route identifier",
+  "method": "eth_getLogs",
+  "address": "0xa43e6f75ee006411f79ac1c84120606c2330de82",
+  "block": 26530964,
+  "requestId": "0x2e341e897474621ea0d35169e4af117a7795c1d37765cc3d55ab5d3968d50c77",
+  "transactionHash": "0x55a96dd163b79a04918db9ee7165623c3a965bd1d3b116b9210cac7b37bd8152",
+  "readFrom": [
+    "https://gateway.tenderly.co/public/mainnet",
+    "https://rpc.mevblocker.io"
+  ],
+  "result": "Both endpoints returned HTTP 200 and the same block, request topic and transaction.",
+  "relatedBundledSource": "web/tests/fixtures/refused-block-26530964.body.txt",
+  "publicnodeAttempt": "HTTP 403: archive requests require a personal token. Used the existing alternate public endpoints without a token.",
+  "gateRoute": "#/r/0x2e341e897474621ea0d35169e4af117a7795c1d37765cc3d55ab5d3968d50c77/26530964",
+  "reportReplay": {
+    "route": "#/recovered/2ca87b37-1f36-4fad-a9c5-abc236b42cdf",
+    "source": "web/public/recovered/2ca87b37-1f36-4fad-a9c5-abc236b42cdf/",
+    "recoveredAt": "2026-12-02T02:05:00Z",
+    "eventDate": "2026-12-04",
+    "status": "Preliminary, unverified; used only for a report-opening/details regression check, not as live research."
+  }
+}

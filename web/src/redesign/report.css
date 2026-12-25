@@ -34,9 +34,12 @@
   }
 
   #main .rdash .rhead::after { content: none; }
+  /* The title may wrap, but it keeps Download PDF beside it on a phone. */
   #main .rhead-top { flex-wrap: wrap; }
   #main .rhead-top .page-h {
-    font: 750 clamp(1.65rem, 3vw, 2.6rem)/1.1 var(--rd-display);
+    flex: 1 1 11rem;
+    /* Smaller than the selection of a pick at every width. */
+    font: 720 clamp(1.3rem, 2.2vw, 1.9rem)/1.15 var(--rd-display);
     letter-spacing: -.03em;
     text-wrap: balance;
   }
@@ -87,6 +90,22 @@
   }
 
   /* Raw report league values only: unmapped or absent values retain the neutral sport fallback above. */
+  /* Competition names, as sportOf() in reportdash.tsx reads them, so a summary card and its detail
+     cards share one colour. Its first match wins; here the last rule wins, so the order is reversed. */
+  #main :is(.forecast-card, .pick-list > .pick):is([data-league*="volleyball" i], [data-league*="vnl" i]) { --c: #FDE047; }
+  #main :is(.forecast-card, .pick-list > .pick):is([data-league*="rugby" i], [data-league*="six nations" i], [data-league*="nrl" i]) { --c: #10B981; }
+  #main :is(.forecast-card, .pick-list > .pick):is([data-league*="formula" i], [data-league*="motogp" i], [data-league*="nascar" i], [data-league*="indycar" i], [data-league*="grand prix" i], [data-league~="F1" i]) { --c: #F43F5E; }
+  #main :is(.forecast-card, .pick-list > .pick):is([data-league*="golf" i], [data-league*="pga" i], [data-league*="dp world" i]) { --c: #4ADE80; }
+  #main :is(.forecast-card, .pick-list > .pick):is([data-league*="ipl" i], [data-league*="t20" i], [data-league*="odi" i], [data-league*="test" i], [data-league*="cricket" i], [data-league*="bbl" i]) { --c: #2DD4BF; }
+  #main :is(.forecast-card, .pick-list > .pick):is([data-league*="atp" i], [data-league*="wta" i], [data-league*="tennis" i]) { --c: #E879F9; }
+  #main :is(.forecast-card, .pick-list > .pick):is([data-league*="soccer" i], [data-league*="premier" i], [data-league*="liga" i], [data-league*="serie a" i], [data-league*="bundesliga" i], [data-league*="ligue" i], [data-league*="mls" i], [data-league*="uefa" i], [data-league*="champions" i]) { --c: #84CC16; }
+  /* Exact names of the app's leagues and sports, ahead of the patterns above. */
+  #main :is(.forecast-card, .pick-list > .pick):is([data-league="Europa League" i], [data-league="FIFA World Cup" i], [data-league="Belgian Pro League" i]) { --c: #84CC16; }
+  #main :is(.forecast-card, .pick-list > .pick):is([data-league="Big Bash League" i], [data-league="Indian Premier League" i]) { --c: #2DD4BF; }
+  #main :is(.forecast-card, .pick-list > .pick):is([data-league="PGA Tour Champions" i], [data-league="Korn Ferry Tour" i]) { --c: #4ADE80; }
+  #main :is(.forecast-card, .pick-list > .pick):is([data-league="NCAA Men's Basketball" i], [data-league="NCAA Women's Basketball" i]) { --c: #FB923C; }
+  #main :is(.forecast-card, .pick-list > .pick):is([data-league="NCAA College Football" i]) { --c: #A78BFA; }
+  #main :is(.forecast-card, .pick-list > .pick):is([data-league="Esports" i]) { --c: #22D3EE; }
   #main :is(.forecast-card, .pick-list > .pick)[data-league="NHL" i],
   #main :is(.forecast-card, .pick-list > .pick)[data-league="Hockey" i] { --c: #38BDF8; }
   #main :is(.forecast-card, .pick-list > .pick)[data-league="NBA" i],
@@ -227,12 +246,24 @@
 
   #main .forecast-quote {
     color: var(--text);
-    margin: .9rem 0 .25rem;
+    margin: .75rem 0 .25rem;
+    padding: .7rem .85rem;
+    background: var(--rd-ink);
+    border: 1px solid var(--rd-hair);
+    border-radius: 10px;
     font-size: .95rem;
-    line-height: 1.55;
+    font-weight: 600;
+    line-height: 1.5;
   }
 
-  #main .forecast-quote b { color: var(--rd-data); }
+  #main .forecast-quote b {
+    display: block;
+    margin: 0 0 .15rem;
+    color: var(--muted);
+    font-size: .8rem;
+    font-weight: 500;
+  }
+
   #main :is(.forecast-rule, .forecast-market, .forecast-alt-empty, .forecast-missing) { color: var(--muted); }
   #main .forecast-card .forecast-answer {
     padding: 1rem 0 0;
@@ -262,7 +293,8 @@
     font-size: .9rem;
   }
 
-  #main .forecast-risk strong { color: var(--rd-mid); }
+  /* A heading, not a level: amber here reads as a second gold on every card. */
+  #main .forecast-risk strong { color: var(--text); }
   #main :is(.forecast-alt, .pk-alt) {
     margin-top: 1rem;
     padding: 1rem;
@@ -433,7 +465,7 @@
     border-radius: 10px;
   }
 
-  #main .mcard .fverdict { border-inline-start: 3px solid var(--event-color); }
+  #main .mcard .fverdict { margin-block: .75rem; border-inline-start: 3px solid var(--event-color); }
   #main .mcard :is(.crest, .sport-chip) { background: var(--rd-ink); color: var(--event-text); }
   #main .mcard .primary-meta { justify-content: start; gap: .75rem; }
   #main .mcard .conf { flex-wrap: wrap; }
@@ -487,6 +519,8 @@
   }
 
   #main .pick-list .mkt { min-width: 44rem; font-size: .86rem; }
+  #main .pick-list .mkt-wrap > :not(table) { padding-inline: .75rem; }
+  #main .pick-list .mkt-wrap > :last-child:not(table) { padding-bottom: .65rem; }
   #main .pick-list .mkt td.num { color: var(--rd-data); }
   #main .pick-list .mkt tr:is(.best-p, .best-v) td:first-of-type {
     box-shadow: inset 3px 0 var(--rd-data);

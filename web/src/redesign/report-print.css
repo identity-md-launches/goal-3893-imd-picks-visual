@@ -5,10 +5,42 @@
 }
 
 @media print {
+  /* Shared chrome uses screen foregrounds even when its surfaces turn white. */
+  #root .top :is(.brand, .lang-sel, .lang-code, .slip-btn),
+  #root :is(.nav, .mnav) a,
+  #root :is(.nav, .mnav) a[aria-current="page"],
+  #root .foot > div:not(.foot-brand) .btn {
+    color: #060b14;
+  }
+
+  #root .foot .fine { color: #43536a; }
+  #main, #root .tiers { --bd-soft: #43536a; }
+  #main[data-page="record"] .note.err { color: #982c2c; }
+  .recovered-details .note.warn { color: #814900; }
+  .recovered-details { break-inside: avoid; }
+
+  /* Paper has no horizontal scroll and no need for sticky navigation gutters. */
+  #root .top { min-height: 0; padding-block: 1mm; }
+  #root .top :is(.brand, .btn, .lang-sel) { min-height: 8mm; }
+  #root .top .acct.btn.primary, #root .top .slip-btn .pill-n {
+    color: #060b14;
+    background: #f3f6fa;
+  }
+  #root .mnav { flex-wrap: wrap; overflow: visible; min-height: 0; }
+  #root .mnav a { min-height: 0; padding: 2mm 1.5mm; }
+  #root .foot { padding-block: 3mm; gap: 2mm; }
+  #main[data-page="mine"] { padding-block: 2mm; gap: 3mm; }
+
+  /* Screen gutters can push a final disclaimer or even empty padding onto a sheet. */
+  main.wrap:has(> .rdash) { padding-block: 0; gap: 3mm; }
+  .rdash .forecast-details > summary { padding-block: 2mm; }
+  .rdash .rmethod { padding-block: 1mm; }
+  .rdash .rstats { break-inside: avoid; }
+
   /* Paper palette shared by the dashboard, standalone boards and text fallback.
      Keep the fixed-size PDF capture viewport out of the browser print layout. */
   :is(.rdash:not(.pdf-card-layout), .report-text.rprint, .pboard, .bboard) {
-    --text: var(--rd-ink, #060b14);
+    --text: #060b14;
     --muted: #43536a;
     --mint: #00664f;
     --warn: #814900;
@@ -57,7 +89,7 @@
     justify-content: space-between;
     gap: 1mm 4mm;
     border-bottom: 1.5pt solid var(--text);
-    margin-bottom: 3mm;
+    margin-bottom: 2mm;
   }
 
   .rdash .print-head .logo-word {
@@ -67,7 +99,7 @@
 
   .rdash .print-head .logo-accent { color: var(--mint); }
   .rdash .rhead .page-h { font-size: 18pt; }
-  .rdash .rhead { gap: 1mm; margin-bottom: 4mm; }
+  .rdash .rhead { gap: 1mm; margin-bottom: 2mm; }
   .rdash .report-readiness { margin-bottom: 4mm; background: white; color: var(--text); }
   .rdash .report-readiness h2 { color: var(--warn); }
 
@@ -81,7 +113,8 @@
 
   .rdash .forecast-cards > ol { order: -1; display: block; }
   .rdash .win-ranking { overflow: visible; margin: 0 0 4mm; }
-  .rdash .win-ranking header { padding: 3mm; }
+  .rdash .win-ranking header { padding: 3mm; break-inside: avoid; }
+  .rdash .win-ranking:not(:has(.win-row:nth-child(5))) { break-inside: avoid; }
   .rdash .win-row { padding: 1.5mm 3mm; }
   .rdash .win-rate { color: var(--paper-data); }
 
@@ -107,7 +140,7 @@
   /* Expanded event research can legitimately run for several sheets. Keeping that outer
      event shell intact strands a mostly empty page before it; the primary pick, verdict,
      alternatives, table rows and source rows below retain their own break protection. */
-  :is(.rdash .mcard, .pboard .pk-ev, .bboard .bb-row) {
+  :is(.rdash .mcard, .bboard .bb-row) {
     break-inside: auto;
   }
 
@@ -118,6 +151,15 @@
   :is(.rdash, .pboard, .bboard) :is(.forecast-card, .pk-ev, .bb-row, .mcard) {
     border-top: 2pt solid var(--c, var(--rd-sport, #40e5ac));
   }
+
+  /* Leave room for a second complete forecast on shorter sheets. */
+  .rdash .forecast-card {
+    padding: 2.5mm;
+    margin-bottom: 2.5mm;
+    line-height: 1.3;
+  }
+  .rdash .forecast-card .forecast-answer p { line-height: 1.35; }
+  .rdash .forecast-card :is(.forecast-risk, .forecast-alt-empty) { margin-top: 1.5mm; }
 
   .rdash .forecast-card header {
     flex-wrap: wrap;
@@ -144,8 +186,9 @@
     break-inside: avoid;
   }
 
-  .rdash .forecast-primary {
-    margin: 2.5mm 0;
+  .rdash .forecast-card .forecast-primary {
+    margin: 1.5mm 0;
+    padding-block: 1.5mm;
     grid-template-columns: minmax(0, 1fr) minmax(0, 30%);
     gap: 3mm;
   }
@@ -166,6 +209,7 @@
   }
 
   .rdash .forecast-prob {
+    gap: 0;
     border-inline-start: .75pt solid var(--line);
     padding-inline-start: 3mm;
     grid-template-columns: minmax(0, 1fr);
@@ -194,8 +238,8 @@
   .rdash .forecast-card .forecast-quote { margin-top: 2mm; color: var(--text); }
   .rdash .forecast-quote b, .rdash .forecast-total p { color: var(--muted); }
   .rdash .forecast-card :is(.forecast-answer, .forecast-alt) {
-    margin-top: 2.5mm;
-    padding: 2mm 0 0;
+    margin-top: 1.5mm;
+    padding: 1.5mm 0 0;
     border: 0;
     border-top: .75pt solid var(--line);
     border-radius: 0;
@@ -215,9 +259,20 @@
     box-shadow: none;
   }
 
-  :is(.rdash, .pboard, .bboard) :is(.pk-alt, .pk-card li, .xsum-list li, .rprimary, .fverdict, .odds-row, .why-box, .bb-fig, .bb-why, .rcombo-row, .srcs li, .said li) {
+  :is(.rdash, .pboard, .bboard) :is(.pk-alt, .pk-card li, .alts li, .dots li, .xsum-list li, .rprimary, .fverdict, .odds-row, .why-box, .bb-fig, .bb-why, .rcombo-row, .srcs li, .said li) {
     break-inside: avoid;
   }
+
+  /* Keep the final summary row with its peers before a full event card. */
+  .rdash .xsum { padding-block: 2mm; }
+  .rdash .xsum-list li { padding-block: 1.5mm; row-gap: 1mm; }
+  .rdash .xsum-f { gap: 1.5mm; }
+  .rdash .xsum .fine { font-size: 8.5pt; }
+  .rdash .forecast-total ul { margin-block: 1mm; }
+
+  /* A grid spanning sheets can paint the next probability bar over its label. */
+  .rdash .alts { display: block; }
+  .rdash .alts li + li { margin-top: 2mm; }
 
   .rdash .mcard, .pboard .pk-ev, .bboard .bb-row { display: block; }
   .rdash .mcard > * + *, .pboard .pk-ev > * + *, .bboard .bb-row > * + * { margin-top: 2.5mm; }

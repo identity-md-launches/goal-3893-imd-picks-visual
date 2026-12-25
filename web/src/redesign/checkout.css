@@ -39,8 +39,9 @@
     font: 700 .875rem/1 var(--rd-display);
   }
   #root .sheet.wide section > h3 { font: 600 1.0625rem/1.4 var(--rd-display); color: var(--text); }
+  /* Keep one scroll area. Chromium tabs into a scrolling list outside the dialog's focus loop. */
   #root .sheet.wide .sel-list {
-    margin: 8px -6px -6px; padding: 0 6px 6px; scroll-padding-block: 6px; gap: 0; list-style-type: ""; max-height: 15rem; font-size: .9375rem;
+    margin: 8px -6px -6px; padding: 0 6px 6px; gap: 0; list-style-type: ""; max-height: none; overflow: visible; font-size: .9375rem;
   }
   #root .sheet.wide .sel-list > li { padding-block: 8px; border-top: 1px solid var(--rd-hair); }
   #root .sheet.wide .sel-list > li:last-child { padding-bottom: 0; }
@@ -82,9 +83,9 @@
   #root .sheet.wide > .btn { min-height: 48px; }
   #root .sheet.wide > .btn.primary.block { min-height: 56px; font-size: 1.0625rem; font-weight: 700; }
 
-  /* Leave room for the shared 14px status symbols drawn by info.css. */
+  /* These nested notices sit outside info.css. Align the symbol with the first line, even above a check. */
   #root :is(.sheet.wide, .wallet-sheet, .swap-wrap) .note {
-    --co-tone: var(--rd-hair); margin: 0; padding: 12px 16px; padding-inline-start: 42px; border: 0; border-inline-start: 4px solid var(--co-tone);
+    --co-tone: var(--rd-data); position: relative; margin: 0; padding: 12px 16px; border: 0; border-inline-start: 4px solid var(--co-tone);
     border-radius: 0 8px 8px 0; background: var(--rd-raised); color: var(--text); font-size: .9375rem; line-height: 1.5;
   }
   #root :is(.sheet.wide, .wallet-sheet, .swap-wrap) .note:dir(rtl) { border-radius: 8px 0 0 8px; }
@@ -94,6 +95,26 @@
   }
   #root :is(.sheet.wide, .wallet-sheet, .swap-wrap) .note.warn { --co-tone: var(--rd-mid); }
   #root :is(.sheet.wide, .wallet-sheet, .swap-wrap) .note.err { --co-tone: var(--rd-low); }
+  @supports (clip-path: path(evenodd, "M0 0h1v1z")) {
+    #root :is(.sheet.wide, .wallet-sheet, .swap-wrap) .note { padding-inline-start: 42px; }
+    #root :is(.sheet.wide, .wallet-sheet, .swap-wrap) .note::before {
+      content: ""; position: absolute; inset-inline-start: 16px; top: calc(12px + .75em - 7px);
+      width: 14px; height: 14px; background: var(--co-tone);
+      clip-path: path(evenodd, "M7 0a7 7 0 1 0 0 14a7 7 0 1 0 0-14zM6 3h2v2h-2zM6 6h2v5h-2z");
+    }
+    #root :is(.sheet.wide, .wallet-sheet, .swap-wrap) .note.ok::before {
+      clip-path: path(evenodd, "M7 0a7 7 0 1 0 0 14a7 7 0 1 0 0-14zM3 7.4l1.3-1.3l1.9 1.9l3.6-3.8l1.3 1.3l-4.9 5.1z");
+    }
+    #root :is(.sheet.wide, .wallet-sheet, .swap-wrap) .note.warn::before {
+      clip-path: path(evenodd, "M7 0.5l7 13h-14zM6.2 5h1.6v4h-1.6zM6.2 10h1.6v1.6h-1.6z");
+    }
+    #root :is(.sheet.wide, .wallet-sheet, .swap-wrap) .note.err::before {
+      clip-path: path(evenodd, "M7 0a7 7 0 1 0 0 14a7 7 0 1 0 0-14zM6 3h2v5h-2zM6 9h2v2h-2z");
+    }
+    @media (forced-colors: active) {
+      #root :is(.sheet.wide, .wallet-sheet, .swap-wrap) .note::before { forced-color-adjust: none; background: CanvasText; }
+    }
+  }
   #root .sheet.wide .note .fine.block { margin-top: 6px; }
   #root .sheet.wide .note :is(p, ul) { margin: 0 0 8px; }
   #root .sheet.wide .note > :last-child { margin-bottom: 0; }

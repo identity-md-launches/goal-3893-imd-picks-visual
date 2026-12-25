@@ -1,0 +1,284 @@
+{
+  "before": {
+    "pass": 549,
+    "fail": 52
+  },
+  "after": {
+    "pass": 549,
+    "fail": 52
+  },
+  "newFailures": [],
+  "resolvedFailures": [],
+  "failures": [
+    {
+      "name": "tests/checkout.test.mjs",
+      "location": "web/tests/checkout.test.mjs:1:1",
+      "error": "'test failed'"
+    },
+    {
+      "name": "tests/deployed.test.mjs",
+      "location": "web/tests/deployed.test.mjs:1:1",
+      "error": "'test failed'"
+    },
+    {
+      "name": "report v3: validator rejects bad sums, intervals, invented prices, forced picks and unlabelled late reports",
+      "location": "web/tests/engine.test.mjs:74:1",
+      "error": "|-"
+    },
+    {
+      "name": "tests/reportdoc.test.mjs",
+      "location": "web/tests/reportdoc.test.mjs:1:1",
+      "error": "'test failed'"
+    },
+    {
+      "name": "tests/revision-v15-1.test.mjs",
+      "location": "web/tests/revision-v15-1.test.mjs:1:1",
+      "error": "'test failed'"
+    },
+    {
+      "name": "tests/scoreboard.test.mjs",
+      "location": "web/tests/scoreboard.test.mjs:1:1",
+      "error": "'test failed'"
+    },
+    {
+      "name": "tests/solana-funding.test.mjs",
+      "location": "web/tests/solana-funding.test.mjs:1:1",
+      "error": "'test failed'"
+    },
+    {
+      "name": "tests/v16.test.mjs",
+      "location": "web/tests/v16.test.mjs:1:1",
+      "error": "'test failed'"
+    },
+    {
+      "name": "tests/v161-reports.test.mjs",
+      "location": "web/tests/v161-reports.test.mjs:1:1",
+      "error": "'test failed'"
+    },
+    {
+      "name": "tests/v161.test.mjs",
+      "location": "web/tests/v161.test.mjs:1:1",
+      "error": "'test failed'"
+    },
+    {
+      "name": "tests/v162.test.mjs",
+      "location": "web/tests/v162.test.mjs:1:1",
+      "error": "'test failed'"
+    },
+    {
+      "name": "tests/v1621.test.mjs",
+      "location": "web/tests/v1621.test.mjs:1:1",
+      "error": "'test failed'"
+    },
+    {
+      "name": "tests/v1622.test.mjs",
+      "location": "web/tests/v1622.test.mjs:1:1",
+      "error": "'test failed'"
+    },
+    {
+      "name": "V16.6: customers pay only IMD; the Checkout's token is a compile-time constant and Fren Pet appears nowhere in the payment path",
+      "location": "web/tests/v166.test.mjs:31:1",
+      "error": "\"ENOENT: no such file or directory, open '/home/imd/.identitymd-10/work/a9f6f500-8a4f-4aed-8a91-cc60cac49029/51d82d14-2199-4bb1-9d3e-7f368cbb9d56/contracts/src/ImdPicksCheckout.sol'\""
+    },
+    {
+      "name": "3e4e3469: the other leagues are published while the MLB read is pending; the MLB read is bounded",
+      "location": "web/tests/v168-revision.test.mjs:107:1",
+      "error": "|-"
+    },
+    {
+      "name": "V18.1 brief: three native research-report stages (two specialists, one reviewer), two named outputs, research.md not declared",
+      "location": "web/tests/v17.test.mjs:22:1",
+      "error": "|-"
+    },
+    {
+      "name": "new brief carries the owner's template, the force-add fix, time reservation and progressive saving",
+      "location": "web/tests/v17.test.mjs:37:1",
+      "error": "'Quality over quantity'"
+    },
+    {
+      "name": "dist/ is built from the V17 source: brief 6.0.0, report schema 5, #/recovered route, recovered files",
+      "location": "web/tests/v171-revision.test.mjs:15:1",
+      "error": "|-"
+    },
+    {
+      "name": "14-event report: every event judged once, bets ranked strongest first, NO BET last, winners not preferred",
+      "location": "web/tests/v18-bestbet.test.mjs:90:1",
+      "error": "'NO BET'"
+    },
+    {
+      "name": "brief 7.3.0 (V19) asks for BEST PICK #1 across all markets, tiers, EV and honest agent reporting, within limits",
+      "location": "web/tests/v18-bestbet.test.mjs:153:1",
+      "error": "'1/en: Alternative #2 and #3'"
+    },
+    {
+      "name": "dist/ is built from the V18 source",
+      "location": "web/tests/v18-bestbet.test.mjs:168:1",
+      "error": "|-"
+    },
+    {
+      "name": "a740: draw no bet EV sums settlement returns; missing settlement withholds the bet",
+      "location": "web/tests/v181-revision.test.mjs:77:1",
+      "error": "'no pick without settlement EV'"
+    },
+    {
+      "name": "c185: every purchased fixture is accounted for; missing ones are NO BET with a partial-report warning",
+      "location": "web/tests/v181-revision.test.mjs:97:1",
+      "error": "|-"
+    },
+    {
+      "name": "6ac9: checkout submits two specialist stages and a reviewer stage for 1 and 14 events, within limits",
+      "location": "web/tests/v181-revision.test.mjs:144:1",
+      "error": "|-"
+    },
+    {
+      "name": "d5a7: a market's own decline applies to that market only; an explicit event NO BET vetoes all",
+      "location": "web/tests/v182-revision.test.mjs:121:1",
+      "error": "|-"
+    },
+    {
+      "name": "ea2a (V19): a negative-value outcome is still BEST PICK #1, with the negative value stated, never NO BET",
+      "location": "web/tests/v182-revision.test.mjs:153:1",
+      "error": "|-"
+    },
+    {
+      "name": "every delivered event gets BEST PICK #1 and supported alternatives from other markets; never NO BET",
+      "location": "web/tests/v19-picks.test.mjs:46:1",
+      "error": "|-"
+    },
+    {
+      "name": "the web report and the PDF show the same picks, probabilities, odds, confidence and reasons; no NO BET anywhere",
+      "location": "web/tests/v19-picks.test.mjs:83:1",
+      "error": "|-"
+    },
+    {
+      "name": "753666: two Totals at the same line with different units are different markets (lookup, dedup and alternatives)",
+      "location": "web/tests/v191-revision.test.mjs:45:1",
+      "error": "|-"
+    },
+    {
+      "name": "b91bf1: a bare Probability binds to the declared selection; the prompt's own table format parses; JSON outline names breakEven and ev",
+      "location": "web/tests/v191-revision.test.mjs:58:1",
+      "error": "|-"
+    },
+    {
+      "name": "c97...: a partial delivery is a delivery status in both formats, never NO BET",
+      "location": "web/tests/v191-revision.test.mjs:70:1",
+      "error": "|-"
+    },
+    {
+      "name": "b5ad95: a push market without its split keeps its recorded odds, with value withheld and out of value ranking",
+      "location": "web/tests/v191-revision.test.mjs:81:1",
+      "error": "\"Cannot read properties of undefined (reading 'odds')\""
+    },
+    {
+      "name": "2cbea6: the Swarm's own reasons are separate from the ranking calculation; a market-bound reason reaches its alternative",
+      "location": "web/tests/v191-revision.test.mjs:88:1",
+      "error": "\"Cannot read properties of undefined (reading 'why')\""
+    },
+    {
+      "name": "cd6c08: the Markdown Why survives the structured projection; a structured outcome why wins; nested reasons reach the recovered Under 6.5",
+      "location": "web/tests/v192-revision.test.mjs:42:1",
+      "error": "'Yes is a pick'"
+    },
+    {
+      "name": "b2db01: the brief states the settled-market sum rule with a valid draw-no-bet example that validates",
+      "location": "web/tests/v192-revision.test.mjs:69:1",
+      "error": "|-"
+    },
+    {
+      "name": "0c01b0: the recovered page opens with a short title and status; phone filters use short labels",
+      "location": "web/tests/v192-revision.test.mjs:83:1",
+      "error": "|-"
+    },
+    {
+      "name": "b90db2: the forecast-only event caution makes no superlative claim; ranks stay distinct",
+      "location": "web/tests/v192-revision.test.mjs:126:1",
+      "error": "|-"
+    },
+    {
+      "name": "31c575: markets are counted by exact identity (two Totals with distinct ids are two markets)",
+      "location": "web/tests/v192-revision.test.mjs:137:1",
+      "error": "|-"
+    },
+    {
+      "name": "PDF parity: every block of every event's delivered analysis is drawn, in order, and shown online",
+      "location": "web/tests/v193-revision.test.mjs:74:1",
+      "error": "'PDF (Florida Panthers vs Toronto Maple Leafs) draws in order: Florida Panthers (away) at Toronto Maple Leafs (home), Scotiabank Arena. ESPN event 401892'"
+    },
+    {
+      "name": "14-event orders fit the 6,999-character cap in English and Hindi, with every instruction kept",
+      "location": "web/tests/v193-revision.test.mjs:111:1",
+      "error": "'en: not just the winner'"
+    },
+    {
+      "name": "payment, wallet, checkout, pricing and Swarm integration files are unchanged from V19.2",
+      "location": "web/tests/v193-revision.test.mjs:132:1",
+      "error": "\"ENOENT: no such file or directory, open '/home/imd/.identitymd-10/work/a9f6f500-8a4f-4aed-8a91-cc60cac49029/51d82d14-2199-4bb1-9d3e-7f368cbb9d56/contracts/checkout.deployment.json'\""
+    },
+    {
+      "name": "F f9dd823d: Download PDF shares the title row and BEST PICK #1 precedes the board summary and filters",
+      "location": "web/tests/v194-revision.test.mjs:62:1",
+      "error": "'119 11005 -1 10302'"
+    },
+    {
+      "name": "F 6b6c35b9: PDF analysis headings are drawn in INK; the sport colour is a marker",
+      "location": "web/tests/v194-revision.test.mjs:69:1",
+      "error": "|-"
+    },
+    {
+      "name": "F 272085db: 14 long-named events fit 6,999 in English and Hindi with the follow-up, repeat-order line and max-length questions",
+      "location": "web/tests/v194-revision.test.mjs:85:1",
+      "error": "'en: not just the winner'"
+    },
+    {
+      "name": "F bb2957e7: structured coverage entries (excluded with reason and source) appear online and in the PDF",
+      "location": "web/tests/v194-revision.test.mjs:126:1",
+      "error": "|-"
+    },
+    {
+      "name": "F 16f4a96a: a legacy NO BET verdict is shown as Forecast only with its reason, online and in the PDF",
+      "location": "web/tests/v194-revision.test.mjs:147:1",
+      "error": "|-"
+    },
+    {
+      "name": "F f2949a2c: 14 same-league long-named events fit 6,999 with the full follow-up in English and Hindi, first and repeat orders",
+      "location": "web/tests/v195-revision.test.mjs:65:1",
+      "error": "'hi: not just the winner'"
+    },
+    {
+      "name": "F 1ea43ba8: a partial paid report keeps the count in the header and the missing list collapsed, before nothing but the title row",
+      "location": "web/tests/v195-revision.test.mjs:95:1",
+      "error": "|-"
+    },
+    {
+      "name": "F 8b905183: BTTS Yes never takes the Swarm's counter-evidence for BTTS No; the evidence stays in the event analysis",
+      "location": "web/tests/v195-revision.test.mjs:108:1",
+      "error": "'Yes is ranked'"
+    },
+    {
+      "name": "F 73ddc0d9: a legacy Tier note shows Forecast only online and in the PDF, with the Swarm's reason",
+      "location": "web/tests/v195-revision.test.mjs:133:1",
+      "error": "|-"
+    },
+    {
+      "name": "F 9e6b7ecd: the primary forecast uses the newest quote of each bookmaker, the same price as BEST PICK #1, online, in the PDF and the combination",
+      "location": "web/tests/v195-revision.test.mjs:140:1",
+      "error": "|-"
+    },
+    {
+      "name": "F 9073befd: the confidence chips count the events the filter controls; the empty state says 'other'",
+      "location": "web/tests/v195-revision.test.mjs:177:1",
+      "error": "|-"
+    }
+  ],
+  "sharedStateRules": "byte-identical from Notices through EOF, including reduced-motion rules",
+  "cssSource": {
+    "before": 14283,
+    "after": 14645
+  },
+  "changedTrackedPaths": [
+    "docs/redesign/screenshots/info/README.md",
+    "docs/redesign/surfaces/info.md",
+    "web/src/redesign/info.css"
+  ]
+}

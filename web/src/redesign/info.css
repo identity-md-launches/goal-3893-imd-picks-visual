@@ -27,6 +27,13 @@
   #root main[data-page="how"] > .stack > .card > p { max-width: 68ch; font-size: 1rem; line-height: 1.7; }
   #root main[data-page="how"] > .card > .tiers { max-width: 34rem; margin-bottom: 16px; }
 
+  /* The disclosure and help links were only 17–20px tall in the browser.
+     Keep their inline reading order, with a full touch target on both aliases. */
+  #root main[data-page="how"] a:not(.btn) {
+    display: inline-block; min-width: 44px; min-height: 44px; max-width: 100%;
+    padding-block: 8px; vertical-align: baseline; overflow-wrap: anywhere;
+  }
+
   #root main[data-page="how"] .dots { max-width: 68ch; padding: 0; gap: 0; list-style: none; }
   #root main[data-page="how"] .dots > li {
     position: relative; padding: 14px 0 14px 24px; padding-inline: 24px 0;

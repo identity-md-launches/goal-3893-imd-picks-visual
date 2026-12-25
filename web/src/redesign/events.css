@@ -214,6 +214,9 @@
     transition: none;
   }
 
+  /* Reserve the height of a two-team card without changing home placeholders. */
+  #main[data-page="sports"] .games .game.skeleton { min-block-size: 316px; }
+
   /* Expanded comparison, attributed odds, and the baseball statistics inset. */
   #main .matchup {
     gap: 16px;
@@ -287,6 +290,7 @@
     border-radius: 10px;
     background: var(--rd-raised, #182740);
   }
+  #main .matchup .mlb-stats .center-col > h4.center-h { margin-block: 0; }
   #main .matchup .mlb-stats .center-h { color: var(--ev-text); font-size: .9375rem; }
   #main .matchup .mlb-stats dl.facts > div {
     grid-template-columns: minmax(0, 1fr);
@@ -326,6 +330,7 @@
     border-radius: var(--rd-r);
     color: var(--ev-muted);
   }
+  #main .scoreboard > [role="status"] > .btn { min-block-size: 44px; }
   #main .scoreboard .score-grid { gap: 20px; align-items: start; }
   #main .scoreboard .score-card {
     padding: 24px;

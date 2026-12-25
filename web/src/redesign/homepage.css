@@ -22,7 +22,7 @@
 
   #root #main.editorial-home .arena-strip > :is(span, a) {
     color: var(--home-dim);
-    font-size: clamp(.625rem, .9vw, .75rem);
+    font-size: clamp(.6875rem, .9vw, .75rem);
     letter-spacing: .04em;
   }
 
@@ -114,11 +114,17 @@
     font-size: clamp(.96rem, 1.19vw, 1.125rem);
     color: #e0eaf7;
     line-height: 1.55;
+    hyphens: manual;
   }
 
   #root #main.editorial-home .hero :is(.pause-note, .hero-specs) {
     color: #d8e5f5;
     font-size: .79rem;
+  }
+
+  #root #main.editorial-home .hero-copy .btn.ghost {
+    background: rgb(6 11 20 / 90%);
+    border-color: var(--rd-field);
   }
 
   #root #main.editorial-home .hero-specs b { color: var(--home-white); }
@@ -147,7 +153,7 @@
     --muted: var(--home-dim);
     --line: var(--rd-hair);
     display: grid;
-    grid-template-columns: minmax(130px, 12%) minmax(0, 1fr) minmax(122px, 10%);
+    grid-template-columns: minmax(130px, 12%) minmax(0, 1fr) fit-content(180px);
     align-items: center;
     gap: 16px;
     border: 0;
@@ -189,6 +195,23 @@
     font-size: .72rem;
   }
 
+  /* Monogram fallbacks and the retry button still carried the old pale-green panel. */
+  #root #main.editorial-home .hs-marks .mono-badge {
+    background: var(--rd-raised);
+    color: var(--home-white);
+    border: 1px solid var(--rd-field);
+  }
+
+  #root #main.editorial-home .hs-marks > .mono-badge:last-child { margin-inline-start: 3px; }
+
+  #root #main.editorial-home .hero-side .btn.ghost {
+    background: var(--rd-raised);
+    border-color: var(--rd-field);
+    color: var(--home-white);
+  }
+
+  #root #main.editorial-home .hero-side .btn.ghost:hover { border-color: var(--rd-sport); }
+
   #root #main.editorial-home .hero-side .skeleton,
   #root #main.editorial-home .hs-row:hover {
     background: var(--rd-raised);
@@ -217,6 +240,9 @@
     padding: 6px 0 12px;
     scrollbar-color: #6781a4 var(--rd-surface);
   }
+
+  /* The caption is sized from its own tile, so a long name is not split mid-word. */
+  #root #main.editorial-home .sport-tiles > li { container-type: inline-size; }
 
   #root #main.editorial-home .gallery .tile {
     display: flex;
@@ -261,9 +287,9 @@
   #root #main.editorial-home .tile .tile-name {
     position: static;
     max-width: none;
-    padding: 16px 46px 16px 15px;
+    padding: 16px 38px 16px 15px;
     background: rgb(6 11 20 / 90%);
-    font: 700 clamp(1.4rem, 2.15vw, 2rem)/1.1 var(--rd-display);
+    font: 700 clamp(.9rem, 8.8cqi, 1.7rem)/1.15 var(--rd-display);
     text-transform: uppercase;
     letter-spacing: -.035em;
     overflow-wrap: anywhere;
@@ -275,7 +301,15 @@
     border: 0;
   }
 
+  /* Gold belongs to BEST PICK. These two take the sport accents of tokens.css, not a yellow. */
+  #root #main.editorial-home .gallery a.tile:has(img[src$="/ufc-octagon.webp"]) { --tile-accent: #ff6257; }
+  #root #main.editorial-home .gallery a.tile:has(img[src$="/volleyball.webp"]) { --tile-accent: #ffb199; }
+
   #root #main.editorial-home .gallery .tile:hover { border-color: var(--rd-sport); }
+
+  /* With no events the empty list and the message's own margin doubled the space around it. */
+  #root #main.editorial-home > .stack > .grid:empty { display: none; }
+  #root #main.editorial-home > .stack > .load-fail.spaced { margin-bottom: 0; }
 
   /* A light playbook spread breaks up the dark schedule and price sections. */
   #root #main.editorial-home .report-experience {
@@ -399,7 +433,12 @@
   #root #main.editorial-home .arena-how .step h3 { font-size: 1.25rem; }
 
   #root #main.editorial-home > .chart-grid .sec-head h2 { font-size: 1.5rem; }
-  #root #main.editorial-home > .chart-grid .sec-head a { color: var(--rd-sport); }
+  #root #main.editorial-home > .chart-grid .sec-head a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    color: var(--rd-sport);
+  }
   #root #main.editorial-home > .chart-grid .facts > div {
     flex-wrap: wrap;
     gap: 5px 14px;
@@ -455,7 +494,7 @@
   }
 
   @media (max-width: 999px) {
-    #root #main.editorial-home .hero-img { object-position: 37% top; }
+    #root #main.editorial-home .hero-img { object-position: 53% top; }
     #root #main.editorial-home .arena-cover .hero-side {
       grid-template-columns: 1fr auto;
       gap: 12px;
@@ -526,6 +565,7 @@
     #root #main.editorial-home .hero .hero-specs { font-size: .71rem; }
     #root #main.editorial-home .sport-tiles { grid-auto-columns: 57%; gap: 10px; }
     #root #main.editorial-home .gallery .tile { min-height: clamp(240px, 65vw, 315px); }
+    #root #main.editorial-home .tile .tile-name { padding-inline: 12px 32px; }
     #root #main.editorial-home .gallery .sec-head { flex-wrap: nowrap; align-items: end; }
     #root #main.editorial-home .gallery-controls { flex-shrink: 0; }
     #root #main.editorial-home .experience-feature { padding: 20px 16px; }

@@ -11,12 +11,13 @@ The shared entry in `web/src/redesign/index.ts` loads `events.css` after tokens 
 - ScoreDetails uses the same two-column grid in the board and inline results. The participant and winner label occupy the flexible column, the score spans their rows, and set details use the full width. Board status messages and retry actions wrap together. MLB stat values stack below labels within each team panel.
 - Only the existing no-preference media query enables fixture transitions. The live signal remains static. No new asset, gold highlight, text, route or interaction was introduced.
 
-## Evidence and limits
+## Integrated browser review
 
-The built web suite matched the input's 549 passes and 52 failures with zero skips. Sports coverage and research preview passed separately. Scratch DOM tests loaded Vite bundles with the complete redesign entry, exercised offline schedule and board states, and opened the bundled historical recovered report.
+Chromium 158 rendered the production bundle at 390 × 844, 768 × 1024 and 1440 × 900. See [the screenshots](../screenshots/events/) for the current review. Each filename ends in the CSS viewport width.
 
-A separate component replay used all four records in `web/tests/fixtures/real-nhl-4.report.md` at the recorded preparation time. The real selection, favorite, comparison and checkout preview controls were exercised without payment. After the recorded starts the replay also checked the disabled selection button. This never populated the current calendar.
+- The MLB Stats API supplied 111 listings. Open the `finals`, `view` and `stats` captures for the official score disclosure, view-only cards and team comparison. The team headings now use the panel grid spacing without the browser's additional heading margins.
+- The `nhl`, `ufc`, `tennis` and `live` captures show genuine unavailable states. Live Retry now matches the 44 px schedule Retry target. No populated ESPN scoreboard was available to verify winner, long-name or set rows.
+- The `loading` captures hold requests pending. Sports placeholders reserve 316 px, close to the observed 314 px NHL and 318 px MLB cards at phone width.
+- The `selected`, `compare` and `closed` captures replay the four listings from `web/tests/fixtures/real-nhl-4.report.md` using the recorded names, starts and ESPN IDs. The browser clock was set to 2026-11-29 18:56:08 UTC, then 21:59 UTC for closure. These are historical listings. No scores, bookmaker lines or logos were supplied by the harness.
 
-Chromium, Firefox and WebKit could not render a page in this run. The PNGs already in `docs/redesign/screenshots/events/` predate integration. They are historical references only. Recheck the integrated sports and live routes at 390, 768 and 1440 px, 200% zoom, keyboard focus and reduced motion in a working browser. In particular check wrapping within narrow cards beside the builder, the winner and sets rows, and MLB panels with populated data.
-
-The look-v2 item result contains the command results, contrast calculations, input revision and failure comparison.
+The Date filter is a native select. The separate Add event dialog exposes native date and time inputs. The calendar review covered keyboard focus and layout, excluding the operating system picker. The item result contains the complete evidence index and test comparison.

@@ -1,25 +1,31 @@
-# Report print layout
+# Browser printing for IMD PICKS
 
-Load `web/src/redesign/report-print.css` with the redesign layer. The stylesheet uses only print media and a page rule. It keeps the existing 14 mm margin and leaves the paper size to the printer so the same report fits A4 and US Letter.
+The print palette in `web/src/redesign/tokens.css` uses `--rd-ink` for white paper. The report now sets `--text` directly to **#060B14**. The title, selections, explanation, header rule and primary outline share that foreground. The BEST PICK label stays green (#00664F), probability stays blue (#164E84) and risk stays brown (#814900). The outline distinguishes the pick without relying on a background fill.
 
-## Reading order and ink
+[Before on A4](../screenshots/report-print/before-recovered-compact-A4-p1.webp) · [After on A4](../screenshots/report-print/recovered-compact-A4-p1.webp) · [Alternatives on Letter](../screenshots/report-print/recovered-compact-Letter-p2.webp) · [Expanded research](../screenshots/report-print/recovered-expanded-A4-p8.webp)
 
-- `.rdash .print-head` and `.rhead` pair the wordmark with the existing metadata. The title and delivery warnings stay above the picks.
-- `.forecast-cards > ol` precedes `.win-ranking` visually on paper. The event order, full ranking and combined figures are preserved. `.forecast-primary`, `.pk-hero`, `.pk-card li.is-best` and `.bb-pick` use a dark outline so the leading selection remains distinct without background printing. The report determines the label and whether there is a pick.
-- `.forecast-prob`, `.forecast-meta`, `.forecast-quote`, `.forecast-answer`, `.forecast-risk` and `.forecast-alt` separate probability, confidence, risk, price, reasoning and alternatives. Navy figures, dark green labels and brown caution text remain readable on white. The small sport stripe carries no unique information.
-- `.pboard`, `.bboard`, `.pk-list`, `.bb-list` and `.mcards` allow page breaks between events. Compact `.forecast-card` and `.forecast-total` cards request an intact sheet fragment. Expanded `.mcard`, `.pk-ev` and `.bb-row` shells may split when necessary, avoiding a mostly empty preceding sheet; their headings, primary picks, verdicts, alternatives, source rows and table rows still request intact fragments. A fully expanded match with hundreds of prices can therefore continue without clipping while retaining the meaningful reading units.
-- `.rprint.report-text`, `.rpanel-body`, `.md-table`, `.ptable` and `.md-code` let the original research flow without scrolling or clipping. Report controls marked `.no-print` and the score-check button stay off paper. The result text remains available.
+## Pagination
 
-## Integration boundaries
+The printer selects the sheet size with 14 mm margins. Forecast cards precede the full ranking. The primary selection, probability, confidence and risk, quoted odds, explanation and available alternative stay on the same sheet. The existing component chooses the wording, including “Primary Swarm prediction” on multi-event fixtures.
 
-No TSX change is required. Detailed event cards already expose the sport colour through `--c`. Summary cards use `--rd-sport` by default. For mixed sports, the forecast view owner can optionally supply the existing per-event `--c` custom property on `.forecast-card`. CSS cannot reliably derive it from a translated league name.
+Expanded board entries request a single fragment. Multi-page research can continue across sheets between picks, verdicts, research rows and source entries. Alternative lists use block flow so a bar cannot land on the preceding label at a grid break. Recovery details stay together. Compact spacing removes the empty trailing sheet seen on Letter with the mixed fixture.
 
-The integration owner handles imports and tokens. Screen styles, shared controls, global print isolation and the code that opens panels stay with their existing owners. This covers browser printing and Save as PDF. The separate generated PDF and share workflows are unchanged; its canvas palette is not changed here.
+The same print layer darkens header, footer, price-tier, warning and failure text. The navigation can wrap on paper. Screen styles, browser print handlers and the separate generated PDF/share workflow are unchanged.
 
-## Verification status
+## Chromium print checks
 
-- Archive-replay inputs available for this surface are `web/tests/fixtures/real-nhl-4.report.md`, `real-tennis-4.report.md` and `report-14.fixture.md`. They are historical delivered-report fixtures, not customer data.
-- A local Chromium print harness was prepared with the production stylesheet stack and report components, but this sandbox denies Chromium's required local socket (`process_singleton_posix.cc: socket() failed: Operation not permitted`). No new browser screenshot or PDF is claimed from this run.
-- The updated rule is deliberately limited to expanded outer event shells. The existing inner break protections and `.no-print` behavior remain in force; browser page counts, clipping and blank-sheet results still need confirmation in an environment that can launch a browser.
+Chromium 158.0.8127.0, English, portrait, scale 1, print backgrounds on, browser headers and footers off. The screen and print media checks used 390, 768 and 1440 CSS px by 960. PDFs started from the 1440 px viewport and repaginated to the selected sheet.
 
-[390 px print preview](../screenshots/report-print/nhl-390.png) · [1440 px print preview](../screenshots/report-print/nhl-1440.png)
+| Input | Compact A4 | Compact Letter | Expanded A4 | Expanded Letter |
+| --- | ---: | ---: | ---: | ---: |
+| [Recovered](../screenshots/report-print/recovered-compact-A4-all.jpg) | 3 | 3 | 38 | 40 |
+| [NHL](../screenshots/report-print/nhl-expanded-A4-all.jpg) | 3 | 3 | 44 | 47 |
+| [Tennis](../screenshots/report-print/tennis-expanded-A4-all.jpg) | 3 | 3 | 25 | 26 |
+| [Mixed](../screenshots/report-print/14-expanded-Letter-all.jpg) | 6 | 6 | 53 | 56 |
+
+- Open `#/recovered/2ca87b37-1f36-4fad-a9c5-abc236b42cdf` for the bundled preliminary report. Print once at default disclosure state and again with Complete Swarm analysis, all nested disclosures and Recovery details open.
+- Fixture replay used the app’s `buildDoc` and `ReportDashboard` with the production CSS bundle. Inputs under `web/tests/fixtures/` were `real-nhl-4.report.md`, `real-tennis-4.report.md` and `report-14.fixture.md`. The mixed fixture reports 13 readable events out of 14. Expansion includes the original text and the report-only printing state.
+- On both paper sizes, empty `#/picks`, disconnected `#/mine` and the offline error on `#/record` each took one page. The default `#/how` tutorial and disclosures took three.
+- [Page images](../screenshots/report-print/) use the input, disclosure state and sheet size in each name. The numbered lossless WebP images show individual sheets. The JPGs show every sheet in reading order. [Screen review](../screenshots/report-print/viewport-review.webp) shows the three viewport widths from left to right.
+
+All 371 sheets had extracted text. The PDF checks found no text outside the page safety bounds and no forecast whose label, probability, explanation and alternative markers appeared on separate pages. Dense source tables can wrap mid-word. These measurements cover the bundled samples in Chromium. Other engines, physical printers and custom print settings remain untested.

@@ -6,7 +6,7 @@ The screen rules live in `web/src/redesign/checkout.css`. The build loads all re
 
 - The heading scrolls with the content. The price appears again beside the event count. This leaves the full scroll area available for errors, final terms, keyboard focus and actions, even in a short viewport.
 - Numbered panels follow DOM order. Existing transfer stages keep their own sequence. Archivo headings, mint selection states, blue figures and blue-backed terms use the shared tokens. Amber signals delivery risk. Gold stays reserved for BEST PICK.
-- Status rows leave space for the shared icons in `info.css`. The late-delivery checkbox sits below a divider within the warning. A keyboard ring marks both the checkbox and its label.
+- Nested notices draw their own first-line status symbols. Only browsers that support the cutout paths reserve the extra 26 px. The late-delivery checkbox sits below a divider within the warning. A keyboard ring marks both the checkbox and its label.
 - The final-payment paragraph in AtomicCheckout shares a class with adjacent estimates. The uninterrupted run reads as one disclosure. Closed fee and terms disclosures explicitly suppress their already-collapsed children so Chromium excludes hidden links from the existing focus loop. Opening the summary restores native layout.
 - Labels and amounts can move onto separate lines. Amounts use tabular figures and normal word wrapping. Very long unbroken values can scroll within their row. Addresses can wrap independently. Native decimal inputs retain their own horizontal scrolling.
 
@@ -16,7 +16,21 @@ The swap heading, introduction and cards align to one column up to 560 px wide. 
 
 Scoped hooks also cover order funding, approval facts, contract cards and ETH/SOL history rows containing bridge links. Shared chrome, pricing data, navigation, transitions under reduced motion and print handling remain with their existing owners.
 
-## Integrated captures
+## Checkout regression captures
+
+In [screenshots/checkout](../screenshots/checkout/), the new captures use `after-<state>-<width>.png`. Widths 390, 768 and 1440 correspond to 390 × 844, 768 × 1024 and 1440 × 1000 CSS pixels. The comparison files use `before-` for fight, stake, risk and symbols. The preview ran the production bundle with external traffic blocked.
+
+| State | How to read the capture |
+| --- | --- |
+| dock, panel | `#/sports/Boxing`, select the featured bout from `web/src/boxingCards.ts` at 2026-12-24 17:58 UTC. Use the dock at 390 and 768 or the visible selection panel at 1440. |
+| slip, fight | `#/picks`, the same selection reopened from the slip, then scrolled to the fight information. |
+| stake, risk, ack, fees | `#/stake`, replay the first five events of `web/tests/fixtures/job-09f1c2d9/report.json` through the schedule at 2026-12-06 13:29 UTC. Add each with the default Swarm choice. Check the initial preview, unchecked warning, keyboard acknowledgement and expanded fees. |
+| swap, wallet | `#/swap`, reverse direction and enter the five-event tier amount in IMD. The disconnected quote fails. Open the chooser and stop there. |
+| symbols | `#/swap`, cropped CSS probes in the swap card. Four blank lines show plain, OK, warning and error styles in order. No transaction or success message was generated. |
+
+The sheet now scrolls the entire selection. Previously Chromium could focus the inner scrolling list, which the dialog's Tab handler did not recognize. Five events reproduced a loop from Close to the list and back. With one scroll area, Tab reaches acknowledgement, wallet and fees. The contract link joins the loop when fees are expanded.
+
+## Earlier captures
 
 Under [screenshots/checkout](../screenshots/checkout/), append `-390.png`, `-768.png` or `-1440.png` to each stem. Chromium viewports were 390 × 844, 768 × 1024 and 1440 × 1000 CSS pixels. Narrow swap and bridge captures include the full document. External requests were blocked. Service messages describe the isolated preview only.
 
