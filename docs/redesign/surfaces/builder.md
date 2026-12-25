@@ -1,61 +1,29 @@
-# Surface: selection builder
+# Selection and Stake builder
 
-File: `web/src/redesign/builder.css` (14,681 bytes, new). Appearance only. No TSX, logic, wording, route or data change.
+The only shipped change is `web/src/redesign/builder.css`. Review it through the production Vite bundle with `src/redesign/index.ts` loaded. The shared tokens provide Archivo, midnight surfaces, mint actions and the current sport accent. Blue identifies counts and prices. Gold stays with BEST PICK.
 
-Components covered: `Slip` and `RemovePick` (`games.tsx`), `Picks` at `#/picks` (`main.tsx`), `StakePage` at `#/stake`
-(`stakePage.tsx`), `TierTable` and `PayTerms` (`tiers.tsx`).
+## Integration boundaries
 
-## Approach
+- `games.tsx` renders Slip on Sports and My Picks. The ticket stays within the existing aside. Its scrollable list retains the source count and the original eligibility rules. A dashed coral edge, strike and status distinguish expired games. The dashed price divider stays inside the border. The first-tier amount still comes from the app even when no event qualifies.
+- `main.tsx` renders MobilePick under `main[data-page="picks"]` below 700px. The compact row gives the disclosure and Remove separate space. Compatible expanded and focus styles from `homepage.css` can still apply. Nothing here targets the homepage or the dock's copy of RemovePick. At dock widths, the panel adds only 8px to the document's existing 120px header clearance. Bottom scroll padding applies only with the populated panel mounted.
+- `stakePage.tsx` keeps its import, unlisted request, selection and order sequence. The unlisted request is a secondary callout. A solid mint edge and tinted field identify ready rows. Unchecked excluded rows have a dashed coral edge and muted market text. Blue indicates a row awaiting input. The original checkbox, status, ready count and order summary provide cues independent of color.
+- `tiers.tsx` supplies the same table to the slip, How It Works and checkout. Container queries use the actual space available to the table, including the 298px content area of the 340px desktop panel. The active row follows the existing class and aria-current attribute. The current `atomic.tsx` checkout renders Fee breakdown outside main. Its summary, terms and modal belong to checkout. The legacy PayTerms in `escrow.tsx` is also outside main, so the old main-only PayTerms selectors were unreachable.
+- Row entry and meter transitions are limited to no-preference motion. No new assets, fonts, dependencies, markup or data changes.
 
-- **Order-independent.** Every selector starts at `#main` (`<main id="main">`). That outranks the older rules for these
-  classes (`styles.css`, `sports-surfaces.css` `main .slip …`, `researchRequest.css` `.stake-unlisted`) whatever order the
-  sheets load in. No `!important`.
-- **Tokens only.** Colours come from the `--rd-*` contract and the `styles.css` tokens (`--muted`, `--font-body`). Four
-  local helpers sit on `#main`, all prefixed `--bd-`: `--bd-pad` (the slip's padding, which also places the notches),
-  `--bd-edge` (a `color-mix` of `--rd-data` and `--rd-hair` that keeps field and remove-button borders at 3:1 or better),
-  `--bd-line` (row dividers) and `--bd-soft` (`#C9D4E3`, secondary text).
-- No new image, font or gradient. Gold is not used: it is for BEST PICK only.
+## Evidence and provenance
 
-## Selectors restyled, what changed and why
+The former `picks-slip-390.png` and `picks-slip-1440.png` depicted five invented events. Both were removed. The former Sports shot was retired too. Current files are in [the builder gallery](../screenshots/builder/).
 
-| Selector(s) | Change | Why |
-|---|---|---|
-| `.slip` | `--rd-surface` panel, hairline border, a 3px `--rd-sport` top edge, `--rd-r` radius, `--rd-shadow` | Makes the slip read as a ticket in the current sport's colour |
-| `.slip-head h2`, `.slip-count` | Display-font title. The count ("5 of 14") is a `--rd-data` pill with tabular numbers | The count out of 14 is easy to spot at a glance |
-| `.slip .meter`, `.meter span` | 6px track on `--rd-raised`, fill in `--rd-sport`. The width transition only runs under `prefers-reduced-motion: no-preference` | Fill level matches the count. Respects the motion rule |
-| `.slip-list`, `.slip-game`, `.slip-info` (`.league`, `.block`, `.fine`) | Rows divided by dashed hairlines, with a sport-coloured rule on the left. League in small uppercase muted text, event name in 600 white | Lines up like legs on a betting ticket |
-| `.slip-game.stale` | No longer faded with `opacity .6`. Dashed `--rd-low` left rule, the event name struck through in `--rd-low`, the status line in `--rd-low` | A left-out pick stays readable (AA) and is still clearly marked |
-| `.remove-pick` (RemovePick, in the slip and on My Picks cards) | Transparent 44×44 minimum button: `--bd-edge` border, `--rd-low` text, low-tint hover/active | Each pick has a visible, quiet remove control that does not compete with the primary action |
-| `.slip-tools`, `.q-field textarea`, `.save-row` | Token colours, `--rd-ink` field, `nowrap` on "Clear all", a divider above the save row | Consistency |
-| `.slip .price` + `::before/::after` | 2px dashed perforation with two punched notches. The label is uppercase | The tear line splits the picks from what they cost |
-| `.slip .total` | Display font, 1.9–2.35rem, 700, `--rd-data`, tabular | The total is unmistakable |
-| `.slip .btn.primary.block` | Full width, 52px tall, 12px radius, 700. Colour is left to `base.css` | Gives the slip one clear primary action |
-| `.tiers`, `.tier-table` (caption, `th`, `td`, `tr.on`) | Tier rows are hairline pills on `--rd-ink`. The current tier (`tr.on`, `aria-current`) gets a `--rd-data` border, a tinted fill, an inset 3px bar, white text and a `--rd-data` price. Tier labels do not wrap | The current price tier is unmistakable |
-| `.tiers > p.fine` | Lighter `--bd-soft` | The next-tier hint is readable |
-| `details.terms` (PayTerms) | `--rd-ink` box, white summary, a CSS chevron in `--rd-data` that rotates when open, native marker hidden | A clear disclosure that stays restrained |
-| `.pick-row`, `.pick-row h3`, `.mobile-picks`, `.mobile-pick`, `.pick-disclosure .pick-name`, `.pick-disclosure::after` | Display-font card titles. The phone list is a ticket panel (sport-coloured left edge, dashed dividers). Chevron in `--rd-data` | My Picks looks like the slip |
-| `.stake-page`, `.stake-heading`, `.stake-box`, `.stake-box` fields, `.stake-reference`, `.stake-unlisted` | Token surfaces and radii, display-font headings, `--rd-ink` fields with 3:1 borders. The reference callout has a `--rd-data` edge | Replaces the page's hard-coded hex colours with the shared palette |
-| `.stake-unlisted .btn.primary` | Drawn as an outlined button on this page only | So "Review & order report" is the page's one filled action |
-| `.stake-section-title > span` | "n / m ready" as a `--rd-data` count pill | Mirrors the slip count |
-| `.stake-item` + `.stake-ready` / `.stake-closed` / `.stake-excluded` (others = needs input) | Ticket rows on `--rd-ink`. The left edge shows state: `--rd-high` ready, `--rd-mid` needs input, dashed `--rd-low` closed or excluded | State can be read at a glance |
-| `.stake-check input`, `.stake-choice`, `.stake-x` | Checkbox `accent-color` `--rd-high`. Pick text in `--rd-high`. The remove × matches RemovePick (button font now set explicitly) | Consistent with RemovePick |
-| `.stake-order`, `.stake-price`, `.stake-order .stake-actions .btn.primary` | Ticket stub: `--rd-sport` top edge, dashed perforation under the title, price large in `--rd-data`, 52px primary | Tier price and the one action stand out |
-| `:focus-visible` inside all of the above | 2px solid `--rd-data` outline, 2px offset | Visible focus on every control |
-| `@media (max-width: 699px)` | `--bd-pad` 16px (the notches follow), tighter rows, full-width stake actions | Fits 390px with no horizontal overflow (measured) |
-| `@media (prefers-reduced-motion: no-preference)` | Meter width transition, a 4px fade-up as rows enter, colour transitions on remove buttons and the chevron | Motion only when the user allows it |
+Plain `picks-*` and `stake-*` show genuine empty states in a fresh browser. All `historical-*` images are **historical archive replay**, never live recommendations or customer selections. The source is [the four-event recovery manifest](../../../web/public/recovered/2ca87b37-1f36-4fad-a9c5-abc236b42cdf/manifest.json). Its NHL records retain their labels, IDs, league and starts. A scratch browser harness supplied the participant names from each “away at home” label in the schedule reader's input format. No odds, logos, form, results or customer records were added. Other remote reads were blocked. The app renders its own fallbacks.
 
-## Left to others
+The browser clock used the manifest creation time, 2026-12-02 00:48:44.588 UTC. All four events start on December 4 at 00:00 UTC. Picks were added via Sports. Stake's manual schedule selector used the first two, with the first unchecked. The closed view used December 5 at 00:00 UTC after removing the first two. The recovered report is preliminary and unverified.
 
-- **`base.css`:** the colours of `.btn`, `.btn.primary`, `.btn.ghost`, `.linkish`, generic inputs (the save-row input),
-  `.card` (My Picks cards and `.card.empty`), `.note` / `.note.warn` / `.note.err` inside the slip, `.check`, `.page-h`,
-  `.matchup` / `.facts` inside My Picks cards, and `.countdown` colours.
-- **Shell/header item:** the `.dock` and `.dock-selection` (the phone selection bar, also shown on `#/picks`), the header
-  `.slip-btn` pill, `.layout` / `.aside` grid widths (shared with `#/sports`).
-- **Research-request item:** `.stake-unlisted` keeps its layout, and only its colours are set here. The research dialog
-  it opens is not touched.
+| View | 390 × 844 | 768 × 1024 | 1440 × 900 |
+| --- | --- | --- | --- |
+| Empty My Picks | [Phone](../screenshots/builder/picks-390.png) | [Tablet](../screenshots/builder/picks-768.png) | [Desktop](../screenshots/builder/picks-1440.png) |
+| Empty Stake | [Phone](../screenshots/builder/stake-390.png) | [Tablet](../screenshots/builder/stake-768.png) | [Desktop](../screenshots/builder/stake-1440.png) |
+| Historical My Picks | [List](../screenshots/builder/historical-picks-390.png), [total](../screenshots/builder/historical-total-390.png), [closed](../screenshots/builder/historical-closed-390.png) | [Total](../screenshots/builder/historical-picks-768.png) | [Aside](../screenshots/builder/historical-picks-1440.png) |
+| Historical Stake | [Rows](../screenshots/builder/historical-stake-390.png) | [Rows](../screenshots/builder/historical-stake-768.png) | [Page](../screenshots/builder/historical-stake-1440.png) |
+| Historical integration | [Checkout fees](../screenshots/builder/historical-fees-390.png) | | [Sports](../screenshots/builder/historical-sports-1440.png) |
 
-## Attributes a TSX file could gain (optional, not required)
-
-- None are required. `--rd-sport` is used as-is, so the slip follows whatever sport accent the shell sets.
-- Nice to have: `data-state` on `.slip-game` (`ready|stale|closed`), so "closed" and "starts too soon" could be styled
-  differently. Today both are only `.stale`.
+Empty and desktop builder captures include the full page. Other captures show the viewport. Chromium checks covered keyboard navigation, reduced motion, selected contrast pairs, 320px reflow and 200% desktop zoom emulation. No wallet, transaction or research submission was used.

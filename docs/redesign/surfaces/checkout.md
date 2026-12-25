@@ -1,68 +1,32 @@
 # Checkout, funding and swap
 
-Stylesheet: `web/src/redesign/checkout.css`. Appearance only: no TSX, wording, price, state or handler changed.
+The screen rules live in `web/src/redesign/checkout.css`. The build loads all redesign partials through `web/src/redesign/index.ts` after the legacy styles. No hook, runtime asset or payment code was added.
 
-The look: a payment sheet that reads top to bottom as numbered steps. The amount never leaves the screen, networks are
-picked by their own marks, and nothing that can cost money is set in small grey text.
+## Reading the sheet
 
-## Selectors restyled
+- The heading scrolls with the content. The price appears again beside the event count. This leaves the full scroll area available for errors, final terms, keyboard focus and actions, even in a short viewport.
+- Numbered panels follow DOM order. Existing transfer stages keep their own sequence. Archivo headings, mint selection states, blue figures and blue-backed terms use the shared tokens. Amber signals delivery risk. Gold stays reserved for BEST PICK.
+- Status rows leave space for the shared icons in `info.css`. The late-delivery checkbox sits below a divider within the warning. A keyboard ring marks both the checkbox and its label.
+- The final-payment paragraph in AtomicCheckout shares a class with adjacent estimates. The uninterrupted run reads as one disclosure. Closed fee and terms disclosures explicitly suppress their already-collapsed children so Chromium excludes hidden links from the existing focus loop. Opening the summary restores native layout.
+- Labels and amounts can move onto separate lines. Amounts use tabular figures and normal word wrapping. Very long unbroken values can scroll within their row. Addresses can wrap independently. Native decimal inputs retain their own horizontal scrolling.
 
-Every selector starts at `#root` and names something only this surface has, so it outranks the shared rules in any
-import order. All of it sits in `@media screen`; the print rules are untouched.
+## Networks and wallets
 
-| Surface | Hook | What changed, and why |
-| --- | --- | --- |
-| `AtomicCheckout`, `Checkout`, `EscrowCheckout`, `EscrowPreview` | `.sheet.wide` (used by these four dialogs alone) | 620 px sheet with an accent edge. The heading, which carries the amount, is sticky, so the price stays visible while scrolling. |
-| Steps | direct children `section[aria-labelledby$="-sel"]`, `dl.facts`, `.check`, `section[aria-labelledby="fund-order"]` | Panels numbered with a CSS counter: events, price, consent, then approval or funding. Numbers have empty alternative text. Dialogs that already contain `.stages` skip this, so two number series never compete. |
-| Price | first row of the direct-child `dl.facts` | 28 to 36 px in `--rd-data`. |
-| Approval | `dl.approve-facts` | Blue edge; network and exact allowance in display type; full spender address in view. |
-| Final terms | `[aria-labelledby="ac-h"] > dl.facts ~ p.fine`, last line of `co-h`, plain paragraph of `esc-pv`, `details.terms` | Was 13 px grey. Now 15 px full-colour text on an amber-railed block directly under the price. See the first hook below. |
-| Notices | `.note`, `.warn`, `.err`, `.ok` inside the three surfaces | Coloured rail, tint and a "!" mark, so meaning does not rest on colour. Body text is full contrast. |
-| Transfer steps | `.stages`, `.stage`, `.pip` | The dot becomes a number, then a check when done, joined by a line. The active step has a halo. |
-| After payment | `[aria-labelledby="ac-h"] .wizard` | Drawing reduced from 168 to 64 px beside its status line. |
-| `NetworkPicker` | `[role="group"]:has(> .chip > img)` | Two-by-two grid; the selection has an edge, a tint and a check. The marks have no size, colour or filter applied. |
-| `OrderFunding`, `EthFunding`, `SolFunding` | `section[aria-labelledby="fund-order"]` | "You pay" leads each quote. Amounts may wrap before the unit, never inside the digits. |
-| `ConnectSheet` | `.wallet-sheet` | 60 px rows; the "never asks for a seed phrase" line is framed. Wallet marks and the QR code are untouched. |
-| `#/swap`, `NetworkSwap` | `.swap-wrap` | Networks beside the swap from 1000 px, stacked below. Large amounts, a round direction button on the seam, "Minimum received" emphasised, the estimate not drawn as an editable field. |
-| `ActivationCard`, `DeploymentCard` | `.card[aria-labelledby="act-h"]`, `"dep-h"` | Contract facts in one panel. |
-| Transfer histories | `details.card > .field:has(a[href*="chaindefuser"])` | Rows separated by hairlines. |
+The swap heading, introduction and cards align to one column up to 560 px wide. At 1000 px and above the network controls and exchange form sit side by side within 1080 px. Network buttons adapt to available space, retain their logos and show selection with a border and check. The flip control sits between the amount panels. Slippage controls share the row. Wallet rows accommodate trailing labels, and the pairing panel constrains the QR image to its available width.
 
-Private properties: `--co-line` (control edges), `--co-tint` (selected), `--co-tone` (notice colour), `--co-in` (step indent).
-`--rd-gold` is not used: it belongs to BEST PICK.
+Scoped hooks also cover order funding, approval facts, contract cards and ETH/SOL history rows containing bridge links. Shared chrome, pricing data, navigation, transitions under reduced motion and print handling remain with their existing owners.
 
-## Left to others
+## Integrated captures
 
-- `base.css`: button colours and radius, slippage chip colours, the tier table (`tiers.tsx`), tags, badges, plain cards, the backdrop.
-  This file only sets the size of buttons inside its own surfaces.
-- Header: `.acct` and `.acct-menu` (`AccountControl` in `wallet.tsx`).
-- My Research and admin: `EscrowOrders`, `EscrowOrderRow`, `.reserve-line`, `EscrowLedger`.
-- The `#/swap` page heading and lede.
+Under [screenshots/checkout](../screenshots/checkout/), append `-390.png`, `-768.png` or `-1440.png` to each stem. Chromium viewports were 390 × 844, 768 × 1024 and 1440 × 1000 CSS pixels. Narrow swap and bridge captures include the full document. External requests were blocked. Service messages describe the isolated preview only.
 
-## Attributes a TSX file should gain
-
-None is needed for this stylesheet to work. Each would allow a more exact rule.
-
-1. `atomic.tsx:614`, the "Payment is final…" paragraph: `data-terms="final"`. It is a plain `p.fine` between two optional
-   ones, so CSS cannot tell it from "Admission check passed" or the delivery estimate. The whole run is framed as one
-   block instead. With the attribute, that sentence alone could carry the warning.
-2. `networkSwap.tsx:68`, the quote `<output>`: `data-state="error"` when no quote is available. Today an estimate and an
-   error look the same.
-3. `escrow.tsx`, the `EscrowLedger` section: `aria-labelledby` with an id on its heading. It has no hook of its own.
-4. `networkPicker.tsx:12`: the inline `minHeight: 40` could go. Padding already brings each button above 44 px.
-
-## Screenshots
-
-`docs/redesign/screenshots/checkout/`, each at 390 and 1440 px. They show the real components with test data and
-read-only stubs: "Test side A", the balances, quotes and addresses are not real. The page background, header and button
-green are today's look, because `base.css` and the other pieces are not in this checkout.
-
-| File | State |
+| Stem | Route and provenance |
 | --- | --- |
-| `approve` | Exact approval, consent given |
-| `fundbase` | Paying with ETH from Base |
-| `closed` | Payment closed, no wallet |
-| `steps` | Transfer steps of `Checkout`; done and active set by hand for the picture |
-| `paid` | Order already paid, waiting for the Swarm |
-| `wallet` | Wallet chooser |
-| `swap` | Swap with a high price impact warning |
-| `bridge` | Swap from another network, no quote available |
+| swap | `#/swap`, disconnected Ethereum defaults |
+| bridge | `#/swap`, Base to Ethereum with a decimal entered for layout testing and a genuine no-quote response state |
+| wallet | `#/swap`, chooser opened without selecting a wallet |
+| historical-closed | `#/sports/Boxing`, bundled featured fight from `boxingCards.ts`, browser clock 2026-12-24 17:58 UTC, selected from the card and previewed through the dock |
+| historical-risk | `#/request`, first five historical events in `web/tests/fixtures/job-09f1c2d9/report.json` entered through the form with the supplied names, starts, league codes and source URLs. Clock 2026-12-06 13:29 UTC. Checkout shows the 1.5 IMD tier and late-delivery warning |
+| historical-fees | Same historical request after Space on the acknowledgement and Enter on Fee breakdown |
+
+The historical captures show archive replay only. Previous staged order and balance images have been removed. No customer records, wallet sessions or quotes were supplied. The disconnected app gates transfer histories, deployment details, adult consent, live funding and approval. Pairing would initiate WalletConnect. Legacy Checkout, EscrowCheckout and EscrowPreview are outside the mounted payment flow. These states were reviewed in source only.

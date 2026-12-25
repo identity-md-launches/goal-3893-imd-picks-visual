@@ -104,6 +104,17 @@
     animation: none;
   }
 
+  /* Expanded event research can legitimately run for several sheets. Keeping that outer
+     event shell intact strands a mostly empty page before it; the primary pick, verdict,
+     alternatives, table rows and source rows below retain their own break protection. */
+  :is(.rdash .mcard, .pboard .pk-ev, .bboard .bb-row) {
+    break-inside: auto;
+  }
+
+  :is(.rdash .mcard, .pboard .pk-ev, .bboard .bb-row) > :is(header, .mcard-top, .mcard-title, .pk-ev-head, .bb-head) {
+    break-inside: avoid;
+  }
+
   :is(.rdash, .pboard, .bboard) :is(.forecast-card, .pk-ev, .bb-row, .mcard) {
     border-top: 2pt solid var(--c, var(--rd-sport, #40e5ac));
   }
@@ -261,6 +272,7 @@
 
   :is(.rdash, .rprint) :is(.md-code, .pre) { white-space: pre-wrap; overflow-wrap: anywhere; }
   :is(.rdash, .rprint) :is(.md table, .ptable) { width: 100%; table-layout: auto; }
+  :is(.rdash, .rprint) :is(.md table, .ptable) thead { display: table-header-group; }
   :is(.rdash, .rprint) :is(.md, .ptable) tr { break-inside: avoid; }
   :is(.rdash, .rprint) :is(.md, .ptable) :is(th, td) {
     padding: 1mm .65mm;

@@ -1,23 +1,16 @@
-# Surface: account (dashboard, history, receipts, notifications)
+# My Research, history and receipts
 
-File: `web/src/redesign/account.css` (5626 bytes). Nothing imports it yet; the redesign layer's loader adds it after every existing stylesheet.
+The active layer loads through `web/src/redesign/index.ts`. The account partial is screen-only. Header notifications belong to `chrome.css`. Account preferences still use the Notifications section in `web/src/pages.tsx`.
 
-## Selectors restyled
-All are scoped to `main[data-page="mine"]` or `main[data-page="research"]` (#/mine and #/research render Dashboard, MyResearch and ResearchIndex), except the bell, which sits in the header on every page.
-- `.page-h`: display font (`--rd-display`), tighter tracking.
-- `.stats > *`, `.stats .num`: the dashboard summary becomes surface tiles with a sport-accent top rule and tabular `--rd-data` figures.
-- `ul.history`, `.history > .hist-row`, `.hist-main` and its `span`/`.fine`, `.hist-row .badge`, `.paid-report`: report and escrow history become scannable rows. A left status rule is coloured from the existing badge with `:has(.badge.s1|s2|s3)` (high, mid, low). The rows get pill status badges, tabular dates, a raised hover and a visible `:focus-visible` outline on the row link.
-- `.card:has(> .ledger)`, `.ledger > li`: Receipt (and any ledger card on these pages) looks like a document: an uppercase caption with a rule under it, dotted line items, monospace tx hashes and wrapping small print.
-- `.bell-wrap .bell`, `.bell-n`, `.bell-pop`, `.bell-pop .ledger > li`: notification bell hover and focus state, low-colour count, raised panel with dividers.
-- Only under `prefers-reduced-motion: no-preference`: row colour transitions and a 150 ms fade-in for the panel.
+## Layout and ownership
 
-## Why
-A clear summary on top, history that scans at a glance by status, and receipts that read as records. Every colour comes from the shared tokens, with fallbacks. Text is #EAF1FB or #A9B8CC on #0F1A2B (both above AA). There are no gradients, images, fonts or `!important`. A breakpoint at 639.98px covers 390 px. The selectors are more specific than those in styles.css, so the result does not depend on load order.
+- `#/mine`, `#/dashboard` and `#/history` render Dashboard with `data-page="mine"`. Bare `#/research` renders Dashboard with `data-page="research"`. The notification section identifies Dashboard so the title and columns stay off private and recovered report pages.
+- The disconnected view pairs saved selections with notification settings from 62rem up. Narrow screens follow source order. The pitch illustration is decorative inline SVG in the prompt background from 48rem up. The text and button remain separate from it.
+- History rows wrap actions and badges independently. Paid rows, escrow links and saved selections keep their original elements. Mint, data blue and coral distinguish statuses alongside existing text. Only the row background transitions, with motion allowed.
+- Receipt line items and dashboard transactions use tabular figures and wrapping monospace links. The rules target the ledger following the receipt heading and the standalone ledger card. Report artifact lists, the header panel and print layouts have separate owners.
 
-## Left to others
-`.btn`, `.card` base, `.badge` base colours, `.note`, `.facts`, `.sheet*` dialogs (escrow) and `.check` belong to base.css. The header layout belongs to the header item.
+## Integrated checks
 
-## Attributes a TSX file could gain (not required)
-- `data-status` on `.hist-row` (pages.tsx AnalysisRow/OrderList, escrow.tsx), so the rule would not need `:has()`.
-- `data-sport` on history rows, to give each row a sport accent.
-- A `receipt` class on the Receipt card (pages.tsx:148) instead of `:has(> .ledger)`.
+[Captures](../screenshots/account/) cover the 390, 768 and 1440 CSS pixel layouts. Compare [original desktop](../screenshots/account/before-saved-1440.png) with [current desktop](../screenshots/account/saved-1440.png) and [original phone](../screenshots/account/before-saved-390.png) with [current phone](../screenshots/account/saved-390.png). These are historical replays of the first NHL event from bundled job `2ca87b37-1f36-4fad-a9c5-abc236b42cdf`, saved through the UI in a fresh browser with its clock set to the recovery time. No customer account or purchase is represented.
+
+Keyboard checks covered the disconnected wallet chooser, the notification preference and the saved row. The archived report loaded after an interrupted fetch and Retry. At 200% Chrome zoom the account main fits all three widths. At 390px zoomed to 195 CSS pixels the shared header overflows. Connected balances, paid history, escrow actions and populated receipts were reviewed in source only. No wallet was connected.

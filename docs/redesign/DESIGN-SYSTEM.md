@@ -11,8 +11,40 @@ existing stylesheet by the last import of `web/src/main.tsx`.
 | `index.ts` | Loads `tokens.css`, `base.css`, then every other `*.css` of the folder (alphabetical), by glob |
 | `fonts/` | Archivo variable (Latin, 34,928 bytes, woff2) and its licence `OFL.txt` |
 
-Load order is checked in the built CSS: existing sheets, tokens, base, partials. A partial is never
-imported by name; a missing one is simply not loaded.
+## Cascade and ownership
+
+The full Vite entry loads these sheets in order in development and production.
+
+1. Existing styles, editorial, sports-experience, sports-surfaces, forecastRanking, sportFinder, sportBanner and researchRequest.
+2. Redesign tokens and base.
+3. The twelve partials found by the eager glob, in alphabetical order. Check the development style elements and emitted CSS when changing imports. Source order alone does not establish the result.
+
+| Partial | Owns |
+| --- | --- |
+| `account.css` | Dashboard, customer history, receipts and order rows on mine and research |
+| `builder.css` | Selection slip, My Picks, stake slip and tier details |
+| `checkout.css` | Checkout, funding, wallet sheets and swap |
+| `chrome.css` | Header, **all header notifications** including the bell, unread badge, popover and its rows, navigation, account menu, dock and footer |
+| `events.css` | Game rows, matchups, scores and live boards |
+| `homepage.css` | Home features, gallery and introductory sections |
+| `info.css` | How It Works and shared empty, loading and error states |
+| `record.css` | Public track record and operator ledger |
+| `report-print.css` | Report paper, including print colours, type, pagination and print-only elements |
+| `report.css` | Report dashboard, boards and analysis on screen only |
+| `sports.css` | Sport atmosphere, banner and discovery filters |
+| `swarm.css` | Research request, event dialog and job progress |
+
+Ownership follows the component. A report inside a customer page still belongs to the report sheets.
+The header notification list always belongs to chrome, even when it uses a ledger class shared with history.
+Keep route layout and component-specific adjustments in the owning partial. Shared primitives belong in base.
+The detached PDF export has its own styles and no app root.
+
+`main#main[data-page]` follows the resolved page. Sport paths share `sports`, query variants
+of live, stake and request share their parent value, and the private, public and recovered
+report paths share `research`. The dashboard can be reached under both `mine` and `research`.
+The banner uses the active sport label lowercased with whitespace replaced by hyphens.
+League aliases can therefore have different attributes from catalogue IDs. Keep these hooks
+independent of translations and leave route resolution to the application.
 
 ## 1. Palette
 
@@ -91,19 +123,20 @@ The tokens of `styles.css` stay valid. Six are retuned to the new surfaces:
 Three things a partial should know about this:
 
 1. `sports-experience.css` and `sports-surfaces.css` set those tokens on `body:has(#root)` and again
-   on `main .rdash:not(.pdf-card-layout)`, not on `:root`. The retune is written on the same two
-   selectors, later in the cascade, so it is the value in effect. The `--rd-*` names are on `:root`.
+   on `main .rdash:not(.pdf-card-layout)`, not on `:root`. The later report retune adds a
+   zero-specificity `:where(#root)` guard. The `--rd-*` defaults live on `:root`.
 2. Those two sheets had also turned `--mint` into lime `#a3ff72`. Mint stays the brand accent, so
    `--mint #40E5AC`, `--mint-ink #03140D` and `--mint-soft #40E5AC1F` (the values of `styles.css`) are
    back in effect, and the report's `--blue`, `--cyan`, `--green`, `--link` follow `--rd-data`,
    `#5FD6EE`, `--rd-high`, `#8CC4FF`. `--text` is untouched.
 3. `--font-display` now resolves to `--rd-display`, so every existing heading takes the new face.
 
-Print and the report PDF are not retuned: the retune is `@media screen` only, `styles.css` keeps its
-paper values in print, and the PDF frame has no `#root`, so none of `base.css` reaches it.
+The legacy token retune applies on screen inside the app. Paper uses the print values from
+`styles.css` and `report-print.css`. The PDF frame has no `#root`, so the base rules skip it.
 In print the `--rd-*` names switch to paper values (`--rd-ink #FFFFFF`, `--rd-hair #D9E0EA`,
 `--rd-data #1F5FA8` 6.44:1, `--rd-high #0B7A57` 5.34:1, `--rd-mid #8A5A00` 5.93:1, `--rd-low #B3261E`
-6.54:1 on white; gold unchanged), so a partial built only from tokens prints legibly.
+6.54:1 on white; gold unchanged), and `--rd-ink` is the white page background.
+Use a dark text colour on paper, such as the legacy print foreground `#0B1220`.
 
 ## 2. Type
 
@@ -113,7 +146,8 @@ In print the `--rd-*` names switch to paper values (`--rd-ink #FFFFFF`, `--rd-ha
 | Body, UI | Inter and the Noto faces, unchanged | `--font-body` |
 
 Archivo is Latin only (`unicode-range` set, `font-display:swap`); Hindi, Thai, Japanese and Chinese
-fall through to the stack as before, and no other script downloads it.
+use the existing Noto subsets. Chinese display text prefers SC before JP for shared Han glyphs.
+Russian uses the existing Inter Cyrillic face. Mixed Latin text can still load Archivo.
 
 Scale (the `styles.css` tokens, unchanged):
 
@@ -126,9 +160,12 @@ Scale (the `styles.css` tokens, unchanged):
 | `--t-xl` | 28 px | page title |
 | `--t-2xl` | 40 px, 56 px from 900 px | hero |
 
-Headings (`h1`–`h3`): weight 700, line-height 1.12, letter-spacing −0.01em (−0.018em on `h1`),
+Shared screen headings (`h1`–`h3`): weight 700, line-height 1.12, letter-spacing −0.01em (−0.018em on `h1` and `.page-h`),
 word-spacing 0.08em. Archivo sets a narrow word space: **do not track display text tighter than
-−0.03em below 40 px**, or words run together. Body line-height stays 1.55. Table heads are 13 px,
+−0.03em below 40 px**, or words run together. For Hindi, Thai, Japanese, Chinese and Russian, shared
+headings use normal letter and word spacing and 1.3 line-height. Check any custom display
+rules with translated headings, especially stacked marks and wrapped lines.
+Body line-height stays 1.55. Table heads are 13 px,
 600, uppercase, +0.04em. Figures use tabular numerals (`.num`, and every `table`).
 
 ## 3. Spacing and shape
@@ -162,10 +199,12 @@ would defeat that. `@keyframes rd-rise` (fade and 8 px rise) is available to eve
 
 ## 5. What `base.css` restates
 
-Screen only unless noted; every rule is under `:where(#root)` (no added specificity).
+Screen only, scoped to the app root. Most rules use `:where(#root)` for low specificity.
+The body wash, button corners and hover, page titles and focus rules match legacy selectors
+where needed. Surface-specific controls can supply their own focus styles.
 
 - **Page**: ink background with one soft accent wash behind the header (9 % of `--rd-sport`); selection colour.
-- **Headings** (all media): display face, weight, tracking as above.
+- **Headings**: display face, weight, tracking as above.
 - **Links**: mint, underline at 45 % until hover.
 - **`.btn`**: raised surface with hairline; `.primary` mint with a soft glow; `.ghost` outlined, mint tint on hover; disabled loses the glow. Sizes untouched.
 - **Fields** (`select`, `input`, `textarea`): surface fill, `--rd-field` outline, brighter on hover, mint with a 4 px halo on keyboard focus; `accent-color` mint.
@@ -173,8 +212,8 @@ Screen only unless noted; every rule is under `:where(#root)` (no added specific
 - **Chips, badges**: pill chips, mint when pressed; `.badge.s1/.s2/.s3` in high/mid/low.
 - **Tables**: uppercase muted heads, hairline rows, tabular numerals.
 - **Dialogs**: `dialog`, `.sheet`, `.sheet-bg`, `.acct-menu` on the surface with hairline, `--rd-shadow` and a blurred scrim; `.sheet` rises in.
-- **Focus ring** (all media): 2 px `--rd-focus` (mint), 2 px offset; white on mint-filled controls.
-- **Scrollbars**: `scrollbar-color` from `--line-2` on ink, with a WebKit fallback.
+- **Focus ring**: 2 px `--rd-focus` (mint), 2 px offset; white on mint-filled controls.
+- **Scrollbars**: `scrollbar-color` from `--rd-field` on ink, with a WebKit fallback.
 
 ## 6. Rules a partial follows
 
@@ -190,6 +229,12 @@ Screen only unless noted; every rule is under `:where(#root)` (no added specific
 10. **No dependency, no new font.** The display face is `--rd-display`; body is `--font-body`.
 
 ## 7. Screenshots
+
+The integrated screen checks in `docs/redesign/screenshots/system/` use the complete production
+entry at 390, 768 and 1440 CSS pixels. The report uses the bundled recovered research archive.
+The schedule is unavailable in the offline browser session. The selection is empty.
+
+### Historical foundation-only captures
 
 `docs/redesign/screenshots/design-system/`, from the production build served locally in headless
 Chromium, with only this item applied (no partial). The sandbox has no route to the schedule

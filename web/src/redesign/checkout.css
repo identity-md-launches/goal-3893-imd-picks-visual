@@ -7,20 +7,22 @@
     --co-tint: color-mix(in srgb, var(--rd-sport) 12%, var(--rd-raised));
   }
 
-  /* ---------- Dialog frame: the amount stays in view while the sheet scrolls ---------- */
+  /* ---------- Scroll the heading with the content so focus and terms cannot pass behind it ---------- */
   #root :is(.sheet.wide, .wallet-sheet) {
-    grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 0 24px 24px; scroll-padding-block: 96px 24px;
+    grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 0 24px 24px; scroll-padding-block: 16px; max-height: min(90dvh, 100dvh - 32px);
     border: 1px solid var(--rd-hair); border-top: 3px solid var(--rd-sport); border-radius: var(--rd-r);
     background: var(--rd-surface); box-shadow: var(--rd-shadow);
   }
+  #root .sheet-bg:has(> :is(.wide, .wallet-sheet)) { grid-template-columns: minmax(0, 1fr); }
+  #root :is(.sheet.wide, .wallet-sheet) > * { min-width: 0; }
   #root .sheet.wide { --co-in: 16px; max-width: 620px; }
   #root .sheet.wallet-sheet { gap: 10px; max-width: 460px; }
   #root :is(.sheet.wide, .wallet-sheet) > .sheet-head {
-    position: sticky; top: 0; z-index: 2; margin-inline: -24px; padding: 16px 16px 16px 24px;
+    margin-inline: -24px; padding: 16px 16px 16px 24px;
     border-bottom: 1px solid var(--rd-hair); background: var(--rd-surface);
   }
   #root :is(.sheet.wide, .wallet-sheet) > .sheet-head h2 {
-    font: 700 clamp(1.375rem, 1.1rem + 1.2vw, 1.75rem)/1.15 var(--rd-display); letter-spacing: -.02em; color: var(--text);
+    font: 700 clamp(1.375rem, 1.1rem + 1.2vw, 1.75rem)/1.15 var(--rd-display); letter-spacing: -.02em; color: var(--text); overflow-wrap: break-word;
   }
   #root :is(.sheet.wide, .wallet-sheet) > .sheet-head .x { border: 1px solid var(--rd-hair); border-radius: 50%; color: var(--text); }
 
@@ -38,7 +40,7 @@
   }
   #root .sheet.wide section > h3 { font: 600 1.0625rem/1.4 var(--rd-display); color: var(--text); }
   #root .sheet.wide .sel-list {
-    margin: 8px 0 0; padding: 0; gap: 0; list-style-type: ""; max-height: 15rem; font-size: .9375rem;
+    margin: 8px -6px -6px; padding: 0 6px 6px; scroll-padding-block: 6px; gap: 0; list-style-type: ""; max-height: 15rem; font-size: .9375rem;
   }
   #root .sheet.wide .sel-list > li { padding-block: 8px; border-top: 1px solid var(--rd-hair); }
   #root .sheet.wide .sel-list > li:last-child { padding-bottom: 0; }
@@ -48,15 +50,20 @@
   #root .sheet.wide dl.facts { gap: 10px; }
   #root .sheet.wide dl.facts > div { padding-bottom: 10px; border-color: var(--rd-hair); }
   #root .sheet.wide dl.facts > div:last-child { padding-bottom: 0; }
-  #root .sheet.wide dl.facts dt { font-size: .9375rem; }
+  #root .sheet.wide dl.facts dt { overflow-wrap: anywhere; font-size: .9375rem; }
   #root .sheet.wide dl.facts dd { font-weight: 600; color: var(--text); }
   #root .sheet.wide > dl.facts:not(.approve-facts) > div:first-child { align-items: center; }
-  #root .sheet.wide > dl.facts:not(.approve-facts) > div:first-child dt { color: var(--text); }
+  #root .sheet.wide > dl.facts:not(.approve-facts) > div:first-child dt { flex: 1 1 8rem; color: var(--text); }
   #root .sheet.wide > dl.facts:not(.approve-facts) > div:first-child dd {
-    font: 700 clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem)/1 var(--rd-display); flex: none; white-space: nowrap; color: var(--rd-data);
+    font: 700 clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem)/1 var(--rd-display); flex: none; white-space: nowrap; padding-block: 2px; color: var(--rd-data);
   }
   /* An amount may wrap before its unit, never inside its digits */
-  #root :is(.sheet.wide, .swap-wrap) dl.facts:not(.approve-facts) dd { min-width: min-content; overflow-wrap: break-word; }
+  #root :is(.sheet.wide, .swap-wrap) dl.facts { grid-template-columns: minmax(0, 1fr); font-variant-numeric: tabular-nums; }
+  #root :is(.sheet.wide, .swap-wrap) dl.facts > div { flex-wrap: wrap; row-gap: 4px; }
+  #root :is(.sheet.wide, .swap-wrap) dl.facts dd:not(.addr) {
+    margin-inline-start: auto; max-width: 100%; overflow-wrap: normal; overflow-x: auto;
+  }
+  #root .sheet.wide .addr { overflow-wrap: anywhere; }
   /* What the approval allows: network, full spender and exact allowance directly above the button */
   #root .sheet.wide > dl.approve-facts { border-color: var(--rd-data); }
   #root .sheet.wide > dl.approve-facts > div:is(:first-child, :last-child) dd { font: 700 1.125rem/1.3 var(--rd-display); }
@@ -67,26 +74,27 @@
   #root .sheet.wide .check { font-size: .9375rem; line-height: 1.5; color: var(--text); }
   #root .sheet.wide .check input { width: 24px; height: 24px; accent-color: var(--rd-sport); }
   #root .sheet.wide > .check:has(:checked) { border-color: var(--rd-sport); background: var(--co-tint); }
+  #root .sheet.wide .note .check {
+    align-items: center; border-top: 1px solid var(--co-tone); padding-block-start: 12px; font-weight: 600;
+  }
+  #root .sheet.wide .check:focus-within { outline: 2px solid var(--rd-focus); outline-offset: 4px; }
   #root .sheet.wide .btn { min-height: 44px; }
   #root .sheet.wide > .btn { min-height: 48px; }
   #root .sheet.wide > .btn.primary.block { min-height: 56px; font-size: 1.0625rem; font-weight: 700; }
 
-  /* ---------- Notices: colour, a rail and a mark, never colour alone ---------- */
+  /* Leave room for the shared 14px status symbols drawn by info.css. */
   #root :is(.sheet.wide, .wallet-sheet, .swap-wrap) .note {
-    --co-tone: var(--rd-hair); margin: 0; padding: 12px 16px; border: 0; border-inline-start: 4px solid var(--co-tone);
+    --co-tone: var(--rd-hair); margin: 0; padding: 12px 16px; padding-inline-start: 42px; border: 0; border-inline-start: 4px solid var(--co-tone);
     border-radius: 0 8px 8px 0; background: var(--rd-raised); color: var(--text); font-size: .9375rem; line-height: 1.5;
   }
   #root :is(.sheet.wide, .wallet-sheet, .swap-wrap) .note:dir(rtl) { border-radius: 8px 0 0 8px; }
   #root :is(.sheet.wide, .wallet-sheet, .swap-wrap) .note.ok { --co-tone: var(--rd-high); }
   #root :is(.sheet.wide, .wallet-sheet, .swap-wrap) .note:is(.warn, .err) {
-    position: relative; padding-inline-start: 50px; background: color-mix(in srgb, var(--co-tone) 16%, var(--rd-ink));
+    background: color-mix(in srgb, var(--co-tone) 10%, var(--rd-ink));
   }
   #root :is(.sheet.wide, .wallet-sheet, .swap-wrap) .note.warn { --co-tone: var(--rd-mid); }
   #root :is(.sheet.wide, .wallet-sheet, .swap-wrap) .note.err { --co-tone: var(--rd-low); }
-  #root :is(.sheet.wide, .wallet-sheet, .swap-wrap) .note:is(.warn, .err)::before {
-    content: "!"; content: "!" / ""; position: absolute; top: 12px; inset-inline-start: 14px; width: 22px; height: 22px;
-    display: grid; place-items: center; border-radius: 50%; background: var(--co-tone); color: var(--rd-ink); font: 800 .875rem/1 var(--rd-display);
-  }
+  #root .sheet.wide .note .fine.block { margin-top: 6px; }
   #root .sheet.wide .note :is(p, ul) { margin: 0 0 8px; }
   #root .sheet.wide .note > :last-child { margin-bottom: 0; }
   #root .sheet.wide section.note > h3 { margin-bottom: 6px; font-size: 1rem; }
@@ -99,16 +107,18 @@
   #root .sheet[aria-labelledby="co-h"] > p.fine:last-child,
   #root .sheet[aria-labelledby="esc-pv"] > dl.facts ~ p:not(.fine, .note),
   #root .sheet.wide > details.terms {
-    margin: 0; padding: 12px 16px; border: 0; border-inline-start: 4px solid var(--rd-mid); border-radius: 0;
-    background: color-mix(in srgb, var(--rd-mid) 16%, var(--rd-ink)); color: var(--text); font-size: .9375rem; font-weight: 500;
+    margin: 0; padding: 12px 16px; border: 0; border-inline-start: 4px solid var(--rd-data); border-radius: 0;
+    background: color-mix(in srgb, var(--rd-data) 12%, var(--rd-ink)); color: var(--text); font-size: .9375rem; font-weight: 500;
   }
-  #root .sheet[aria-labelledby="ac-h"] > dl.facts ~ p.fine + p.fine:not([role], :has(> a:only-child)) { margin-top: -16px; padding-top: 0; }
+  #root .sheet[aria-labelledby="ac-h"] > dl.facts ~ p.fine + p.fine:not([role], :has(> a:only-child)) { margin-top: -16px; padding-top: 4px; }
   #root .sheet.wide > p.fine:empty { display: none; }
   #root .sheet.wide > details.terms > summary { color: var(--text); }
   #root .sheet.wide > details.terms > .fine { color: var(--text); }
 
+  /* Closed disclosures can still return client rects for links in Chromium. Match their native visibility. */
+  #root .sheet.wide > details:is(.fees, .terms):not([open]) > :not(summary) { display: none; }
   #root .sheet.wide > details.fees { padding: 0 16px; border: 1px solid var(--rd-hair); border-radius: 10px; }
-  #root .sheet.wide > details.fees > summary { padding-block: 12px; }
+  #root .sheet.wide > details.fees > summary { padding-block: 12px; min-height: 48px; }
   #root .sheet.wide > details.fees[open] { padding-bottom: 16px; }
   #root .sheet.wide > details.fees > .fine { margin: 12px 0 0; }
 
@@ -135,12 +145,13 @@
 
   /* ---------- Networks: brand marks are left exactly as they are ---------- */
   #root :is(.sheet.wide, .swap-wrap) [role="group"]:has(> .chip > img) {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(clamp(45%, 9rem, 100%), 1fr)); gap: 8px;
   }
   #root :is(.sheet.wide, .swap-wrap) .chip:has(> img) {
-    padding: 12px; border-radius: 10px; border-color: var(--co-line); background: var(--rd-ink); color: var(--text);
+    min-width: 0; padding: 13px 10px; border-radius: 10px; border-color: var(--co-line); background: var(--rd-ink); color: var(--text);
     font-size: .875rem; line-height: 1.25; text-align: start; white-space: normal;
   }
+  #root :is(.sheet.wide, .swap-wrap) .chip:has(> img):hover:not(:disabled) { border-color: var(--rd-sport); }
   #root :is(.sheet.wide, .swap-wrap) .chip:has(> img) > img { flex: none; }
   #root :is(.sheet.wide, .swap-wrap) .chip[aria-pressed="true"]:has(> img) {
     border-color: var(--rd-sport); background: var(--co-tint); box-shadow: inset 0 0 0 1px var(--rd-sport);
@@ -149,13 +160,14 @@
   #root :is(.sheet.wide, .swap-wrap) .chip:has(> img):disabled { opacity: .6; cursor: not-allowed; }
 
   /* ---------- Funding: Ethereum, Base, Robinhood Chain, Solana ---------- */
-  #root .sheet.wide > section[aria-labelledby="fund-order"] { gap: 12px; padding-inline-start: 16px; }
+  #root .sheet.wide > section[aria-labelledby="fund-order"] { grid-template-columns: minmax(0, 1fr); font-variant-numeric: tabular-nums; gap: 12px; padding-inline-start: 16px; }
   #root .sheet.wide > section[aria-labelledby="fund-order"] > h3 { min-height: 26px; padding-inline-start: calc(var(--co-in) - 16px); }
   #root .sheet.wide section[aria-labelledby="fund-order"] .stack { gap: 12px; }
   #root .sheet.wide section[aria-labelledby="fund-order"] .stack > :is(p:not([class]), strong) {
-    margin: 0; font: 600 1.125rem/1.35 var(--rd-display); color: var(--text); overflow-wrap: anywhere;
+    margin: 0; font: 600 1.125rem/1.35 var(--rd-display); color: var(--text); overflow-wrap: normal; overflow-x: auto;
   }
-  #root .sheet.wide section[aria-labelledby="fund-order"] .fine { margin: 0; overflow-wrap: anywhere; }
+  #root .sheet.wide section[aria-labelledby="fund-order"] .fine { margin: 0; overflow-wrap: normal; overflow-x: auto; }
+  #root .sheet.wide section[aria-labelledby="fund-order"] :is(.stack, .field) { grid-template-columns: minmax(0, 1fr); }
   #root .sheet.wide section[aria-labelledby="fund-order"] > p[role="alert"] { margin: 0; color: var(--rd-low); }
   #root .sheet.wide section[aria-labelledby="fund-order"] dl.facts { padding: 14px; border-radius: 8px; background: var(--rd-ink); }
   #root .sheet.wide section[aria-labelledby="fund-order"] dl.facts > div:first-child dd { font: 700 1.25rem/1.25 var(--rd-display); color: var(--rd-data); }
@@ -165,19 +177,25 @@
   /* ---------- Connect a wallet ---------- */
   #root .wallet-sheet .wallet-category { margin-top: 8px; font: 600 .875rem/1.4 var(--rd-display); }
   #root .wallet-sheet .wrow {
-    min-height: 60px; border-color: var(--rd-hair); border-radius: 10px; background: var(--rd-raised); font-size: 1rem; line-height: 1.3;
+    min-height: 60px; padding-block: 10px; border-color: var(--rd-hair); border-radius: 10px; background: var(--rd-raised); font-size: 1rem; line-height: 1.3;
   }
   #root .wallet-sheet .wrow:is(:hover, :focus-visible):not(:disabled) { border-color: var(--rd-sport); background: var(--co-tint); }
   #root .wallet-sheet .wrow > span:not(.ic) { min-width: 0; overflow-wrap: anywhere; }
-  #root .wallet-sheet .wrow small { flex: none; font-size: .8125rem; }
-  #root .wallet-sheet .wallet-pair { padding: 16px; border: 1px solid var(--rd-hair); border-radius: 10px; }
+  #root .wallet-sheet .wrow small { flex: 0 1 auto; text-align: end; font-size: .8125rem; }
+  #root .wallet-sheet .wallet-pair { grid-template-columns: minmax(0, 1fr); padding: 16px; background: var(--rd-ink); border: 1px solid var(--rd-hair); border-radius: 10px; }
   #root .wallet-sheet > .fine {
     margin: 8px 0 0; padding: 12px 16px; border-inline-start: 4px solid var(--rd-sport); background: var(--rd-raised);
     color: var(--text); font-size: .875rem; line-height: 1.5;
   }
 
   /* ---------- #/swap ---------- */
-  #root .swap-wrap { max-width: 560px; }
+  #root main[data-page="swap"] > :is(.page-h, .lede-s, .swap-wrap) { width: min(100%, 560px); max-width: none; margin-inline: auto; }
+  #root main[data-page="swap"] > .lede-s { margin-block: -12px 0; line-height: 1.5; }
+  #root .swap-wrap > .stack, #root .swap-wrap :is(.card, .field) { grid-template-columns: minmax(0, 1fr); }
+  #root .swap-wrap > .stack > .card:first-child { gap: 20px; }
+  #root .swap-wrap > .stack > .card:first-child .field + .field { border-top: 1px solid var(--rd-hair); padding-top: 18px; }
+  #root .swap-wrap .field { gap: 10px; }
+  #root .swap-wrap :is(button, input, select, a) { scroll-margin-block: 12px 100px; }
   #root .swap-wrap > .stack > .card { border: 1px solid var(--rd-hair); border-radius: var(--rd-r); background: var(--rd-surface); }
   #root .swap-wrap > .stack > .card:last-child { border-top: 3px solid var(--rd-sport); box-shadow: var(--rd-shadow); }
   #root .swap-wrap .card-head { flex-wrap: wrap; }
@@ -187,29 +205,33 @@
     padding: 16px; border: 1px solid var(--rd-hair); border-radius: 10px; background: var(--rd-raised); color: var(--text); font-weight: 600;
   }
   #root .swap-wrap .field > .fine { font-size: .875rem; font-weight: 400; }
-  #root .swap-wrap .swap > .field:first-of-type > .fine { padding-inline-end: 64px; }
+  #root .swap-wrap .swap .field > .fine { overflow-wrap: normal; }
+  #root .swap-wrap .sw-row { flex-wrap: wrap; align-items: center; }
+  #root .swap-wrap .sw-row select { flex: 0 0 auto; margin-inline-start: auto; }
+  #root .swap-wrap .sw-row output { flex: 1 1 min-content; max-width: 100%; overflow-x: auto; }
   #root .swap-wrap :is(.sw-row, label.field) :is(input, output, select) {
     min-height: 56px; border: 1px solid var(--co-line); border-radius: 8px; background-color: var(--rd-ink); color: var(--text);
   }
   #root .swap-wrap :is(.sw-row, label.field) :is(input, output) {
-    width: 100%; font: 600 clamp(1.375rem, 1.1rem + 1.2vw, 1.75rem)/1.2 var(--rd-display); font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+    width: 100%; font: 600 clamp(1.375rem, 1.1rem + 1.2vw, 1.75rem)/1.2 var(--rd-display); font-variant-numeric: tabular-nums; overflow-wrap: normal;
   }
   #root .swap-wrap .field .sw-row output { border-color: transparent; background: none; padding-inline: 0; color: var(--rd-data); }
   #root .swap-wrap :is(.sw-row, label.field) select { font-size: 1rem; font-weight: 700; }
   #root .swap-wrap .linkish { min-height: 32px; padding-inline: 4px; }
   #root .swap-wrap .flip {
-    z-index: 1; justify-self: end; width: 48px; height: 48px; margin-block: -30px; margin-inline-end: 16px; padding: 0;
+    z-index: 1; justify-self: center; width: 48px; height: 48px; margin-block: -20px; padding: 0;
     border: 1px solid var(--co-line); border-radius: 50%; background: var(--rd-ink); color: var(--text); font-size: 1rem;
   }
   #root .swap-wrap .chips:not(:has(img)) { flex-wrap: wrap; overflow: visible; }
-  #root .swap-wrap .chips .chip { min-width: 60px; min-height: 44px; justify-content: center; }
+  #root .swap-wrap .chips .chip { flex: 1 0 60px; min-height: 44px; justify-content: center; }
+  #root .swap-wrap .chips .chip[aria-pressed="false"] { color: var(--text); border-color: var(--co-line); }
   #root .swap-wrap dl.facts { padding: 16px; border: 1px solid var(--rd-hair); border-radius: 10px; }
   #root .swap-wrap dl.facts > div { border-color: var(--rd-hair); }
   #root .swap-wrap dl.facts dd { font-weight: 600; }
   #root .swap-wrap dl.facts > div:nth-child(2) dd { font: 700 1.125rem/1.3 var(--rd-display); color: var(--rd-data); }
   #root .swap-wrap dl.facts dd.bad { color: var(--rd-low); }
   #root .swap-wrap .card > .btn.primary { min-height: 56px; font-size: 1.0625rem; font-weight: 700; }
-  #root .swap-wrap .card > output:not(:empty) { font: 600 1.25rem/1.35 var(--rd-display); overflow-wrap: anywhere; }
+  #root .swap-wrap .card > output:not(:empty) { font: 600 1.125rem/1.4 var(--rd-display); overflow-wrap: normal; overflow-x: auto; }
   #root .swap-wrap .card > .fine { margin: 0; font-size: .875rem; line-height: 1.55; }
 
   /* ---------- Contract cards on #/admin, transfer history on My Research ---------- */
@@ -217,18 +239,30 @@
   #root .card:is([aria-labelledby="act-h"], [aria-labelledby="dep-h"]) dl.facts { padding: 16px; border-radius: 10px; background: var(--rd-raised); }
   #root .card:is([aria-labelledby="act-h"], [aria-labelledby="dep-h"]) dl.facts > div { flex-wrap: wrap; border-color: var(--rd-hair); }
   #root .card:is([aria-labelledby="act-h"], [aria-labelledby="dep-h"]) dl.facts dd { font-weight: 600; }
-  #root details.card > .field:has(a[href*="chaindefuser"]) { gap: 4px; padding-block: 12px; border-top: 1px solid var(--rd-hair); }
+  #root .card:is([aria-labelledby="act-h"], [aria-labelledby="dep-h"]) :is(h2, dt, dd) { overflow-wrap: anywhere; }
+  #root details.card:has(> .field a[href*="chaindefuser"]) > summary { min-height: 44px; align-content: center; }
+  #root details.card > .field:has(a[href*="chaindefuser"]) {
+    gap: 6px; grid-template-columns: minmax(0, 1fr); padding-block: 12px; border-top: 1px solid var(--rd-hair);
+    font-variant-numeric: tabular-nums; color: var(--muted);
+  }
+  #root details.card > .field:has(a[href*="chaindefuser"]) > strong { color: var(--rd-data); overflow-x: auto; }
 
   /* ---------- Focus ---------- */
   #root :is(.sheet.wide, .wallet-sheet, .swap-wrap) :is(a, button, input, select, summary):focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
 
   @media (min-width: 1000px) {
-    #root .swap-wrap { max-width: 1080px; }
+    #root main[data-page="swap"] > :is(.page-h, .lede-s, .swap-wrap) { width: min(100%, 1080px); }
     #root .swap-wrap > .stack { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px; align-items: start; }
+  }
+  @media (max-width: 359px) {
+    #root .swap-wrap .chips .chip { flex-basis: 40%; }
+    #root .wallet-sheet .wrow { flex-wrap: wrap; gap: 6px; padding-inline: 10px; }
+    #root .swap-wrap .sw-row > :is(input, output, select) { flex-basis: 100%; }
+    #root .sheet.wide > dl.facts:not(.approve-facts) > div:first-child dd { font-size: 1.5rem; }
   }
   @media (max-width: 639px) {
     #root :is(.sheet.wide, .wallet-sheet) {
-      max-width: none; max-height: 94vh; padding: 0 16px max(24px, env(safe-area-inset-bottom)); border-inline: 0; border-bottom: 0;
+      max-width: none; max-height: 94vh; max-height: 94dvh; padding: 0 16px max(24px, env(safe-area-inset-bottom)); border-inline: 0; border-bottom: 0;
       border-radius: var(--rd-r) var(--rd-r) 0 0;
     }
     #root :is(.sheet.wide, .wallet-sheet) > .sheet-head { margin-inline: -16px; padding: 12px 12px 12px 16px; }

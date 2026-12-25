@@ -497,7 +497,15 @@
   }
 
   @media (max-width: 650px) {
-    #root #main.editorial-home .hero-img { object-position: center 36%; }
+    /* The legacy image keeps its own 2:1 aspect-ratio at this width; without a
+       matching height here it renders short of the 72vw frame below and leaves
+       a bare gap above the overlapping copy panel. */
+    #root #main.editorial-home .hero-img {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto;
+      object-position: center 36%;
+    }
     #root #main.editorial-home .hero {
       min-height: 0;
       --overlap: clamp(94px, 26vw, 140px);

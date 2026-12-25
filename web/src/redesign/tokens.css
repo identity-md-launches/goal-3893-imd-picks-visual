@@ -68,8 +68,12 @@
    set them (body:has(#root) and the website report), so these values are the ones in effect. Screen only, and only
    in the app: print keeps the paper values of styles.css, and the report PDF frame (no #root) keeps its own. */
 @media screen{
+  /* Many Han characters occur in both bundled subsets. Prefer the local glyph forms. */
+  body:has(#root):lang(zh){
+    --rd-display:"Archivo","Space Grotesk","Inter","Noto Sans SC","Noto Sans JP","Noto Sans Devanagari","Noto Sans Thai",system-ui,sans-serif;
+  }
   body:has(#root),
-  main .rdash:not(.pdf-card-layout){
+  :where(#root) main .rdash:not(.pdf-card-layout){
     --bg:var(--rd-ink);
     --card:var(--rd-surface);
     --card-2:var(--rd-raised);
@@ -81,10 +85,10 @@
     --font-display:var(--rd-display);
   }
   /* the report's own accents follow the data and confidence colours */
-  main .rdash:not(.pdf-card-layout){--blue:var(--rd-data);--cyan:#5FD6EE;--green:var(--rd-high);--link:#8CC4FF}
+  :where(#root) main .rdash:not(.pdf-card-layout){--blue:var(--rd-data);--cyan:#5FD6EE;--green:var(--rd-high);--link:#8CC4FF}
 }
 
-/* Paper: the same names on white, so a partial that only uses tokens prints legibly without a print rule of its own. */
+/* Paper surfaces. --rd-ink is the page background here too. Use a dark foreground for print text. */
 @media print{
   :root{
     --rd-ink:#FFFFFF;--rd-surface:#FFFFFF;--rd-raised:#F3F6FA;--rd-hair:#D9E0EA;

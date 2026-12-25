@@ -86,6 +86,37 @@
     animation: none;
   }
 
+  /* Raw report league values only: unmapped or absent values retain the neutral sport fallback above. */
+  #main :is(.forecast-card, .pick-list > .pick)[data-league="NHL" i],
+  #main :is(.forecast-card, .pick-list > .pick)[data-league="Hockey" i] { --c: #38BDF8; }
+  #main :is(.forecast-card, .pick-list > .pick)[data-league="NBA" i],
+  #main :is(.forecast-card, .pick-list > .pick)[data-league="Basketball" i] { --c: #FB923C; }
+  #main :is(.forecast-card, .pick-list > .pick)[data-league="NFL" i],
+  #main :is(.forecast-card, .pick-list > .pick)[data-league="American football" i] { --c: #A78BFA; }
+  #main :is(.forecast-card, .pick-list > .pick)[data-league="MLB" i],
+  #main :is(.forecast-card, .pick-list > .pick)[data-league="Baseball" i] { --c: #F87171; }
+  #main :is(.forecast-card, .pick-list > .pick)[data-league="UFC" i],
+  #main :is(.forecast-card, .pick-list > .pick)[data-league="MMA" i] { --c: #FACC15; }
+  #main :is(.forecast-card, .pick-list > .pick)[data-league="Boxing" i] { --c: #EF4444; }
+  #main :is(.forecast-card, .pick-list > .pick)[data-league="Football" i],
+  #main :is(.forecast-card, .pick-list > .pick)[data-league="Soccer" i] { --c: #84CC16; }
+  #main :is(.forecast-card, .pick-list > .pick)[data-league="Tennis" i],
+  #main :is(.forecast-card, .pick-list > .pick)[data-league="ATP" i],
+  #main :is(.forecast-card, .pick-list > .pick)[data-league="WTA" i] { --c: #E879F9; }
+  #main :is(.forecast-card, .pick-list > .pick)[data-league="Cricket" i] { --c: #2DD4BF; }
+  #main :is(.forecast-card, .pick-list > .pick)[data-league="Motorsports" i] { --c: #F43F5E; }
+  #main :is(.forecast-card, .pick-list > .pick)[data-league="Rugby" i] { --c: #10B981; }
+  #main :is(.forecast-card, .pick-list > .pick)[data-league="Volleyball" i] { --c: #FDE047; }
+  #main :is(.forecast-card, .pick-list > .pick)[data-league="Golf" i] { --c: #4ADE80; }
+  #main :is(.forecast-card, .pick-list > .pick)[data-league="Handball" i] { --c: #FB7185; }
+  #main :is(.forecast-card, .pick-list > .pick)[data-league="Horse racing" i] { --c: #D97706; }
+  #main :is(.forecast-card, .pick-list > .pick)[data-league="Table tennis" i] { --c: #F472B6; }
+  #main :is(.forecast-card, .pick-list > .pick)[data-league="Badminton" i] { --c: #A3E635; }
+  #main :is(.forecast-card, .pick-list > .pick)[data-league="Darts" i] { --c: #C084FC; }
+  #main :is(.forecast-card, .pick-list > .pick)[data-league="Snooker" i] { --c: #16A34A; }
+  #main :is(.forecast-card, .pick-list > .pick)[data-league="Floorball" i] { --c: #55D9A3; }
+  #main :is(.forecast-card, .pick-list > .pick)[data-league="Water polo" i] { --c: #52CEDF; }
+
   #main .mcard::before { content: none; }
   #main .mcard.is-active { box-shadow: 0 0 0 2px var(--event-color); }
   #main :is(.forecast-card > header, .pk-ev-head, .bb-head, .pick-head) {
@@ -170,6 +201,28 @@
     border-radius: 6px;
     font-size: .84rem;
     line-height: 1.4;
+  }
+
+  /* The first two chips retain their DOM order; their tones come only from the raw pick fields. */
+  #main .forecast-meta[data-confidence="HIGH"] span:first-child,
+  #main .forecast-meta[data-risk="low"] span:nth-child(2) {
+    color: var(--rd-high);
+    border-color: color-mix(in srgb, var(--rd-high) 45%, var(--rd-hair));
+    background: color-mix(in srgb, var(--rd-high) 10%, var(--rd-raised));
+  }
+
+  #main .forecast-meta[data-confidence="MODERATE"] span:first-child,
+  #main .forecast-meta[data-risk="moderate"] span:nth-child(2) {
+    color: var(--rd-mid);
+    border-color: color-mix(in srgb, var(--rd-mid) 45%, var(--rd-hair));
+    background: color-mix(in srgb, var(--rd-mid) 10%, var(--rd-raised));
+  }
+
+  #main .forecast-meta[data-confidence="LOW"] span:first-child,
+  #main .forecast-meta[data-risk="high"] span:nth-child(2) {
+    color: var(--rd-low);
+    border-color: color-mix(in srgb, var(--rd-low) 45%, var(--rd-hair));
+    background: color-mix(in srgb, var(--rd-low) 10%, var(--rd-raised));
   }
 
   #main .forecast-quote {

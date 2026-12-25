@@ -1,127 +1,171 @@
-/* IMD PICKS redesign — account surface: Dashboard (#/mine, #/research), MyResearch, ResearchIndex,
-   OrderList, Receipt, PaidReportRow, Notify, notification panel, EscrowOrders rows.
-   Scoped to main[data-page="mine"|"research"] and .bell-*; no load-order dependency (specificity >= styles.css). */
+/* Dashboard and its aliases share the notification settings section.
+   Other research routes also host reports, so keep the layout local. */
+@media screen {
+  #main:has(> [aria-labelledby="nt-h"]) {
+    max-width: 1200px;
+    padding-block-start: clamp(1.5rem, 3vw, 3rem);
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+    overflow-wrap: anywhere;
+  }
+  #main > .page-h:has(~ [aria-labelledby="nt-h"]) {
+    font: 800 clamp(2rem, 4vw, 3rem)/1.08 var(--rd-display);
+    letter-spacing: -.035em;
+    border-inline-start: .13em solid var(--rd-sport);
+    padding-inline-start: .36em;
+  }
+  #main:is([data-page="mine"], [data-page="research"]) > .stack:has(> .history),
+  #main > [aria-labelledby="nt-h"] {
+    gap: .875rem;
+    min-width: 0;
+  }
+  #main:is([data-page="mine"], [data-page="research"]) > .stack > .history:empty { margin-block-start: -.875rem; }
+  #main > [aria-labelledby="nt-h"] {
+    padding: clamp(1rem, 2vw, 1.5rem);
+    border: 1px solid var(--rd-hair);
+    box-shadow: none;
+  }
+  #main > [aria-labelledby="nt-h"] .check {
+    min-height: 44px;
+    align-items: center;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--text);
+  }
+  #main > [aria-labelledby="nt-h"] .check input { width: 22px; height: 22px; }
+  #main > [aria-labelledby="nt-h"] + .fine {
+    border-block-start: 1px solid var(--rd-hair);
+    padding-block-start: 1.25rem;
+  }
+  #main > [aria-labelledby="nt-h"] .fine,
+  #main > [aria-labelledby="nt-h"] + .fine {
+    line-height: 1.6;
+    max-width: 96ch;
+  }
 
-:is(main[data-page="mine"], main[data-page="research"]) > .page-h,
-:is(main[data-page="mine"], main[data-page="research"]) .page-h {
-  font-family: var(--rd-display, inherit);
-  letter-spacing: -0.01em;
-  line-height: 1.1;
-}
+  /* Disconnected prompt. The pitch stays clear of the copy and controls. */
+  #main:is([data-page="mine"], [data-page="research"]) > .card.empty {
+    background: var(--rd-surface);
+    border: 1px solid var(--line-2);
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    gap: 1.25rem;
+    overflow-wrap: anywhere;
+  }
+  #main > .card.empty:has(~ [aria-labelledby="nt-h"]) > p {
+    font-size: clamp(1rem, 1.6vw, 1.25rem);
+    line-height: 1.5;
+  }
+  @media (min-width: 48rem) {
+    #main > .card.empty:has(~ [aria-labelledby="nt-h"]) {
+      padding-right: 36%;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 200'%3E%3Cg fill='none' stroke='%2340e5ac' stroke-opacity='.32' stroke-width='1.5'%3E%3Cpath d='M10 6H330V194H10ZM170 6V194M10 46H60V154H10M330 46H280V154H330M10 76H29V124H10M330 76H311V124H330'/%3E%3Ccircle cx='170' cy='100' r='30'/%3E%3Cpath d='M60 77Q83 100 60 123M280 77Q257 100 280 123'/%3E%3C/g%3E%3Cpath d='M100 135L156 55L220 104L289 68' stroke='%236cb4ff' fill='none' stroke-dasharray='5 5' stroke-width='2'/%3E%3Cg fill='%2340e5ac'%3E%3Ccircle cx='100' cy='135' r='5'/%3E%3Ccircle cx='156' cy='55' r='5'/%3E%3Ccircle cx='220' cy='104' r='5'/%3E%3Ccircle cx='289' cy='68' r='5'/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: 96% center;
+      background-size: 30% 80%;
+    }
+  }
+  @media (min-width: 62rem) {
+    #main:has(> .empty ~ [aria-labelledby="nt-h"]) {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      align-items: start;
+    }
+    #main:has(> .empty ~ [aria-labelledby="nt-h"]) > :is(.page-h, .empty) {
+      grid-column: 1 / -1;
+    }
+    #main > .empty ~ [aria-labelledby="nt-h"] {
+      grid-column: 2;
+      grid-row: 3 / span 2;
+    }
+  }
 
-/* Summary on top: the dashboard stat tiles */
-:is(main[data-page="mine"], main[data-page="research"]) .stats {
-  gap: 12px;
-  margin-block: 8px 24px;
-}
-:is(main[data-page="mine"], main[data-page="research"]) .stats > * {
-  background: var(--rd-surface, #0F1A2B);
-  border: 1px solid var(--rd-hair, #26364F);
-  border-radius: var(--rd-r, 14px);
-  padding: 16px 18px;
-  border-top: 3px solid var(--rd-sport, #40E5AC);
-}
-:is(main[data-page="mine"], main[data-page="research"]) .stats .num {
-  color: var(--rd-data, #6CB4FF);
-  font-variant-numeric: tabular-nums;
-}
+  /* Shared dashboard, escrow and legacy order history. */
+  #main:is([data-page="mine"], [data-page="research"]) .stats > .stat {
+    min-width: 0;
+    border-block-start: 3px solid var(--rd-sport);
+    padding: 1rem;
+  }
+  #main:is([data-page="mine"], [data-page="research"]) .stat-v {
+    color: var(--rd-data);
+    font-variant-numeric: tabular-nums;
+  }
+  #main:is([data-page="mine"], [data-page="research"]) .hist-row {
+    flex-wrap: wrap;
+    padding: clamp(.875rem, 2vw, 1.25rem);
+    border: 1px solid var(--rd-hair);
+    border-inline-start: 3px solid var(--rd-data);
+    box-shadow: none;
+    overflow-wrap: anywhere;
+  }
+  #main:is([data-page="mine"], [data-page="research"]) .hist-row:has(.badge.s1) { border-inline-start-color: var(--rd-high); }
+  #main:is([data-page="mine"], [data-page="research"]) .hist-row:has(.badge.s3) { border-inline-start-color: var(--rd-low); }
+  #main:is([data-page="mine"], [data-page="research"]) .hist-row .badge {
+    border-radius: 999px;
+    padding: .3rem .7rem;
+    white-space: normal;
+  }
+  #main:is([data-page="mine"], [data-page="research"]) .hist-row .badge.s2 {
+    color: var(--rd-data);
+    background: #6cb4ff1a;
+  }
+  #main:is([data-page="mine"], [data-page="research"]) .hist-main {
+    flex: 1 1 15rem;
+    gap: .375rem;
+    font-variant-numeric: tabular-nums;
+  }
+  #main:is([data-page="mine"], [data-page="research"]) .hist-main > span:first-child {
+    font: 650 1.0625rem/1.35 var(--rd-display);
+  }
+  #main:is([data-page="mine"], [data-page="research"]) .hist-row:focus-within {
+    background-color: var(--rd-raised);
+  }
+  #main:is([data-page="mine"], [data-page="research"]) .row-actions {
+    flex-wrap: wrap;
+    align-items: center;
+    min-width: 0;
+  }
+  #main:is([data-page="mine"], [data-page="research"]) .hist-row .btn {
+    min-height: 44px;
+    max-width: 100%;
+    white-space: normal;
+    line-height: 1.3;
+  }
+  #main:is([data-page="mine"], [data-page="research"]) > .stack > .history .row-actions > button:first-child:not(:only-child) {
+    color: var(--mint);
+    background-color: var(--mint-soft);
+  }
+  #main .paid-report > [role="alert"] { flex-basis: 100%; color: var(--rd-low); }
 
-/* History: scannable rows */
-:is(main[data-page="mine"], main[data-page="research"]) ul.history { gap: 8px; }
-:is(main[data-page="mine"], main[data-page="research"]) .history > .hist-row {
-  background: var(--rd-surface, #0F1A2B);
-  border: 1px solid var(--rd-hair, #26364F);
-  border-left: 3px solid var(--rd-hair, #26364F);
-  border-radius: var(--rd-r, 14px);
-  padding: 14px 18px;
-  box-shadow: none;
-}
-:is(main[data-page="mine"], main[data-page="research"]) .history > .hist-row:has(.badge.s1) { border-left-color: var(--rd-high, #40E5AC); }
-:is(main[data-page="mine"], main[data-page="research"]) .history > .hist-row:has(.badge.s2) { border-left-color: var(--rd-mid, #F2C14E); }
-:is(main[data-page="mine"], main[data-page="research"]) .history > .hist-row:has(.badge.s3) { border-left-color: var(--rd-low, #FF8A80); }
-:is(main[data-page="mine"], main[data-page="research"]) .history > .hist-row:hover { background: var(--rd-raised, #182740); }
-:is(main[data-page="mine"], main[data-page="research"]) .hist-row .hist-main > span:first-child {
-  font-weight: 650;
-  color: #EAF1FB;
-}
-:is(main[data-page="mine"], main[data-page="research"]) .hist-row .hist-main .fine {
-  color: #A9B8CC; /* >= 7:1 on --rd-surface */
-  font-variant-numeric: tabular-nums;
-}
-:is(main[data-page="mine"], main[data-page="research"]) a.hist-main:hover > span:first-child { color: var(--rd-sport, #40E5AC); }
-:is(main[data-page="mine"], main[data-page="research"]) a.hist-main:focus-visible {
-  outline: 2px solid var(--rd-sport, #40E5AC);
-  outline-offset: 4px;
-  border-radius: 6px;
-}
-:is(main[data-page="mine"], main[data-page="research"]) .hist-row .badge {
-  flex: none;
-  border-radius: 999px;
-  padding: 4px 10px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-}
-:is(main[data-page="mine"], main[data-page="research"]) .paid-report { row-gap: 10px; }
-
-/* Receipt: a document */
-:is(main[data-page="mine"], main[data-page="research"]) .card:has(> .ledger) {
-  background: var(--rd-surface, #0F1A2B);
-  border: 1px solid var(--rd-hair, #26364F);
-  border-radius: var(--rd-r, 14px);
-  padding: 22px 24px;
-  border-top: 1px dashed var(--rd-hair, #26364F);
-  box-shadow: var(--rd-shadow, none);
-}
-:is(main[data-page="mine"], main[data-page="research"]) .card:has(> .ledger) > h2 {
-  font-size: 13px;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: #A9B8CC;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--rd-hair, #26364F);
-  margin: 0 0 8px;
-}
-:is(main[data-page="mine"], main[data-page="research"]) .ledger { gap: 0; }
-:is(main[data-page="mine"], main[data-page="research"]) .ledger > li {
-  padding: 10px 0;
-  border-bottom: 1px dotted var(--rd-hair, #26364F);
-  font-variant-numeric: tabular-nums;
-  flex-wrap: wrap;
-}
-:is(main[data-page="mine"], main[data-page="research"]) .ledger > li > span:last-child {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 13px;
-  overflow-wrap: anywhere;
-}
-:is(main[data-page="mine"], main[data-page="research"]) .card:has(> .ledger) > .fine {
-  margin-top: 14px;
-  color: #A9B8CC;
-  line-height: 1.55;
-}
-
-/* Notification bell and panel (header, any page) */
-.bell-wrap .bell:hover { border-color: var(--rd-hair, #26364F); background: var(--rd-surface, #0F1A2B); }
-.bell-wrap .bell:focus-visible { outline: 2px solid var(--rd-sport, #40E5AC); outline-offset: 2px; }
-.bell-wrap .bell-n { background: var(--rd-low, #FF8A80); color: #1A0605; }
-.bell-wrap .bell-pop {
-  background: var(--rd-raised, #182740);
-  border: 1px solid var(--rd-hair, #26364F);
-  border-radius: var(--rd-r, 14px);
-  box-shadow: var(--rd-shadow, 0 12px 32px #0008);
-  padding: 14px;
-}
-.bell-wrap .bell-pop .ledger > li { padding: 8px 0; border-bottom: 1px solid var(--rd-hair, #26364F); }
-.bell-wrap .bell-pop .ledger > li:last-child { border-bottom: 0; }
-
-@media (max-width: 639.98px) {
-  :is(main[data-page="mine"], main[data-page="research"]) .history > .hist-row { padding: 12px 14px; flex-wrap: wrap; }
-  :is(main[data-page="mine"], main[data-page="research"]) .card:has(> .ledger) { padding: 18px 16px; }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  :is(main[data-page="mine"], main[data-page="research"]) .history > .hist-row { transition: background-color var(--rd-fast, .15s) ease, border-color var(--rd-fast, .15s) ease; }
-  .bell-wrap .bell-pop { animation: rd-acct-pop var(--rd-fast, .15s) ease-out; }
-  @keyframes rd-acct-pop { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+  /* Payment receipt and transaction list. Avoid report artifact ledgers. */
+  #main[data-page="research"] .card:has(> h2 + .ledger + .fine) {
+    border: 1px solid var(--rd-hair);
+    padding: clamp(1rem, 3vw, 1.5rem);
+    gap: 1rem;
+  }
+  #main[data-page="research"] .card > h2:has(+ .ledger) {
+    padding-block-end: .75rem;
+    border-block-end: 1px dashed var(--line-2);
+    font: 700 1.125rem/1.3 var(--rd-display);
+  }
+  #main:is([data-page="mine"], [data-page="research"]) :is(h2 + .ledger, .ledger.card) {
+    gap: 0;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+  }
+  #main:is([data-page="mine"], [data-page="research"]) :is(h2 + .ledger, .ledger.card) > li {
+    padding-block: .75rem;
+    flex-wrap: wrap;
+    gap: .5rem;
+    border-block-end: 1px solid var(--rd-hair);
+  }
+  #main:is([data-page="mine"], [data-page="research"]) :is(h2 + .ledger, .ledger.card) :is(span, li) > a {
+    font: .875rem/1.5 ui-monospace, monospace;
+    text-underline-offset: .2em;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #main:is([data-page="mine"], [data-page="research"]) .hist-row {
+      transition: background-color var(--rd-fast) var(--rd-ease);
+    }
+  }
+  @media (hover: hover) {
+    #main:is([data-page="mine"], [data-page="research"]) .hist-row:hover { background-color: var(--rd-raised); }
+  }
 }
