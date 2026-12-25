@@ -1,0 +1,6 @@
+node_modules/
+dist/
+test/scratch/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
