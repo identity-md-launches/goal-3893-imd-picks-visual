@@ -1,0 +1,186 @@
+/* How It Works, and the empty, loading, error and notice states on every page.
+   Screen only: print and the PDF frame (which has no #root) keep the older rules.
+   Shared buttons, fields, cards, tables and dialogs are styled in base.css. */
+@media screen {
+  /* ---- How It Works: a ruled document, headings in the margin, text at a reading measure ---- */
+  #root main[data-page="how"] { gap: 0; }
+  #root main[data-page="how"] > .page-h {
+    margin-block: 8px 32px;
+    font: 700 clamp(2.5rem, 7vw, 5rem)/1 var(--rd-display);
+    letter-spacing: -.04em;
+  }
+  #root main[data-page="how"] > .card,
+  #root main[data-page="how"] > .stack {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; align-content: start;
+    padding: 32px 0 40px; border: 0; border-top: 1px solid var(--rd-hair); border-radius: 0;
+    background: none; box-shadow: none;
+  }
+  #root main[data-page="how"] h2 {
+    margin-bottom: 20px;
+    font: 600 clamp(1.5rem, 2.4vw, 2rem)/1.15 var(--rd-display);
+    letter-spacing: -.025em;
+  }
+  #root main[data-page="how"] > .card > p,
+  #root main[data-page="how"] > .stack > .card > p { max-width: 68ch; font-size: 1rem; line-height: 1.7; }
+  #root main[data-page="how"] > .card > .tiers { max-width: 34rem; margin-bottom: 16px; }
+
+  #root main[data-page="how"] .dots { max-width: 68ch; padding: 0; gap: 0; list-style: none; }
+  #root main[data-page="how"] .dots > li {
+    position: relative; padding: 14px 0 14px 24px; padding-inline: 24px 0;
+    font-size: 1rem; line-height: 1.6; overflow-wrap: anywhere;
+  }
+  #root main[data-page="how"] .dots > li + li { border-top: 1px solid var(--rd-hair); }
+  #root main[data-page="how"] .dots > li::before {
+    content: ""; position: absolute; inset-inline-start: 0; top: calc(14px + .8em);
+    width: 10px; height: 2px; background: var(--rd-sport);
+  }
+
+  /* Tight tracking collides marks and clusters outside Latin scripts. */
+  #root main[data-page="how"]:is(:lang(hi), :lang(th), :lang(ja), :lang(zh)) :is(h1.page-h, h2) { letter-spacing: 0; line-height: 1.3; }
+
+  /* Safe */
+  #root main[data-page="how"] > .stack > .card {
+    display: grid; gap: 14px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none;
+  }
+  #root main[data-page="how"] > .stack > .card + .card { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--rd-hair); }
+  #root main[data-page="how"] > .stack > .card > .fine { font-size: .875rem; }
+
+  /* Tutorial: numbers are drawn on the existing, aria-hidden .pip */
+  #root main[data-page="how"] .sec-head { gap: 8px 16px; }
+  #root main[data-page="how"] .sec-head h2 { margin: 0; }
+  #root main[data-page="how"] .sec-head .num { color: var(--rd-data); font: 600 1.125rem/1.2 var(--rd-display); }
+  #root main[data-page="how"] .tut { counter-reset: rd-step; gap: 0; margin-block: 24px 20px; }
+  #root main[data-page="how"] .tut-step {
+    counter-increment: rd-step; position: relative;
+    grid-template-columns: 40px minmax(0, 1fr); gap: 16px;
+    padding: 14px 16px 14px 0; padding-inline: 0 16px; border-radius: var(--rd-r);
+  }
+  #root main[data-page="how"] .tut-step:not(:last-child)::after {
+    content: ""; position: absolute; inset-inline-start: 19px; top: 60px; bottom: -8px;
+    width: 2px; background: var(--rd-hair);
+  }
+  #root main[data-page="how"] .tut-step .pip {
+    display: grid; place-items: center; width: 40px; height: 40px; margin: 0;
+    border: 1px solid var(--rd-hair); background: var(--rd-surface); color: var(--muted);
+    font: 600 1rem/1 var(--rd-display); font-variant-numeric: tabular-nums;
+  }
+  #root main[data-page="how"] .tut-step .pip::before { content: counter(rd-step); }
+  #root main[data-page="how"] .tut-step .stack { gap: 8px; padding-top: 8px; }
+  #root main[data-page="how"] .tut-step h3 { font: 600 1.125rem/1.35 var(--rd-display); }
+  #root main[data-page="how"] .tut-step h3 .fine { font: 400 .875rem/1.35 var(--font-body); letter-spacing: 0; white-space: nowrap; }
+  #root main[data-page="how"] .tut-step p { max-width: 62ch; font-size: 1rem; line-height: 1.6; }
+  #root main[data-page="how"] .tut-step .btn { margin-top: 6px; }
+  #root main[data-page="how"] .tut-step.done h3 { color: var(--text); }
+  #root main[data-page="how"] .tut-step.done h3 .fine { color: var(--rd-high); }
+  #root main[data-page="how"] .tut-step.done .pip { border-color: var(--rd-high); background: var(--rd-surface); color: var(--rd-high); }
+  #root main[data-page="how"] .tut-step.done::after { background: var(--rd-high); }
+  #root main[data-page="how"] .tut-step.now { background: var(--rd-surface); padding: 20px 16px; margin-block: 8px; }
+  #root main[data-page="how"] .tut-step.now::after { top: 68px; bottom: -16px; }
+  #root main[data-page="how"] .tut-step.now .pip { border-color: var(--rd-sport); background: var(--rd-sport); color: var(--rd-ink); }
+
+  @media (min-width: 1000px) {
+    #root main[data-page="how"] > .page-h { margin-block: 24px 56px; }
+    #root main[data-page="how"] > .card,
+    #root main[data-page="how"] > .stack {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); column-gap: 48px; padding-block: 48px 56px;
+    }
+    #root main[data-page="how"] > .card > *,
+    #root main[data-page="how"] > .stack > * { grid-column: 2; }
+    /* Zero row gap, so a heading can span however many blocks follow it. */
+    #root main[data-page="how"] > .card > h2,
+    #root main[data-page="how"] > .stack > h2 { grid-column: 1; grid-row: 1 / span 12; margin: 0; max-width: 14ch; }
+    #root main[data-page="how"] > .card > .sec-head { grid-column: 1; grid-row: 1; display: grid; justify-content: start; align-content: start; }
+    #root main[data-page="how"] > .card > .sec-head ~ .fine { grid-column: 1; grid-row: 2; max-width: 34ch; margin-top: 16px; font-size: .875rem; line-height: 1.6; }
+    #root main[data-page="how"] > .card > .tut { grid-row: 1 / span 2; margin-block: -14px 0; }
+    #root main[data-page="how"] > .card:has(> .tut) { grid-template-rows: auto 1fr; }
+    #root main[data-page="how"] .dots > li:first-child { padding-top: 0; }
+    #root main[data-page="how"] .dots > li:first-child::before { top: .8em; }
+    /* The current step's panel overhangs, so its number stays on the rail. */
+    #root main[data-page="how"] .tut-step.now { margin-inline: -20px 0; padding-inline: 20px; }
+    #root main[data-page="how"] .tut-step.now::after { inset-inline-start: 39px; }
+  }
+  @media (max-width: 999px) {
+    #root main[data-page="how"] .tut-step.now { margin-inline: -12px; padding-inline: 12px; }
+    #root main[data-page="how"] .tut-step.now::after { inset-inline-start: 31px; }
+  }
+
+  /* ---- PrivacyLimits, on the private-report gate and under a report ---- */
+  #root .gate > .fine:last-child,
+  #root main > .fine:has(+ details.card) { max-width: 72ch; line-height: 1.6; }
+  #root .gate > .fine:last-child { margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--rd-hair); }
+
+  /* ---- Notices. Shape and border carry the state; the sentence stays in the text colour. ---- */
+  /* :where() keeps the exclusion free of specificity; .mlb-board is a data panel, not a notice. */
+  #root .note:where(:not(.mlb-board)) {
+    --state: var(--muted);
+    position: relative; padding: 12px 16px; padding-inline-start: 42px;
+    border: 1px solid var(--rd-hair); border-radius: calc(var(--rd-r) - 4px);
+    background: var(--rd-raised); color: var(--text);
+    font-size: .875rem; line-height: 1.55; overflow-wrap: anywhere;
+  }
+  #root .note.ok { --state: var(--rd-high); }
+  #root .note.warn { --state: var(--rd-mid); }
+  #root .note.err { --state: var(--rd-low); }
+  #root .note:is(.ok, .warn, .err) { border-color: color-mix(in srgb, var(--state) 45%, var(--rd-hair)); }
+  #root .note:where(:not(.mlb-board))::before,
+  #root .err-text::before {
+    content: ""; position: absolute; inset-inline-start: 16px; top: calc(12px + .775em - 7px);
+    width: 14px; height: 14px; background: var(--state, currentColor);
+    /* information: a disc with an "i" cut out */
+    clip-path: path(evenodd, "M7 0a7 7 0 1 0 0 14a7 7 0 1 0 0-14zM6 3h2v2h-2zM6 6h2v5h-2z");
+  }
+  #root .note.ok::before { clip-path: path(evenodd, "M7 0a7 7 0 1 0 0 14a7 7 0 1 0 0-14zM3 7.4l1.3-1.3l1.9 1.9l3.6-3.8l1.3 1.3l-4.9 5.1z"); }
+  #root .note.warn::before { clip-path: path(evenodd, "M7 0.5l7 13h-14zM6.2 5h1.6v4h-1.6zM6.2 10h1.6v1.6h-1.6z"); }
+  #root .note.err::before,
+  #root .err-text::before { clip-path: path(evenodd, "M7 0a7 7 0 1 0 0 14a7 7 0 1 0 0-14zM6 3h2v5h-2zM6 9h2v2h-2z"); }
+  #root .note.warn p { margin: 0; }
+  #root .note > * + .btn { margin-top: 12px; }
+
+  /* ---- Load failures: what failed, with the way out beside it ---- */
+  #root .load-fail {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px;
+    padding: 14px 16px; border: 1px solid color-mix(in srgb, var(--rd-low) 45%, transparent);
+    border-radius: calc(var(--rd-r) - 4px);
+  }
+  #root .load-fail > .err-text { flex: 1 1 15rem; }
+  #root .err-text { position: relative; padding-inline-start: 24px; color: var(--rd-low); line-height: 1.55; overflow-wrap: anywhere; }
+  #root .err-text::before { inset-inline-start: 0; top: calc(.775em - 7px); }
+
+  /* ---- Empty states ---- */
+  #root .card.empty,
+  #root .card.gate { justify-items: start; gap: 16px; padding: clamp(24px, 5vw, 48px); border: 1px dashed var(--line-2); background: none; box-shadow: none; }
+  #root .card.empty > p,
+  #root .card.gate > p:not(.fine) { max-width: 52ch; font-size: 1.0625rem; line-height: 1.55; }
+  #root .empty-chart { border: 1px dashed var(--line-2); border-radius: calc(var(--rd-r) - 4px); background: none; }
+  #root .empty-chart > p { max-width: 44ch; padding: 16px; background: none; font-size: .875rem; text-align: center; }
+
+  /* ---- Loading ---- */
+  /* Tints come from currentColor, so placeholders sit correctly on dark and light panels. */
+  #root .skeleton {
+    position: relative; overflow: hidden; animation: none;
+    border: 1px solid color-mix(in srgb, currentColor 9%, transparent);
+    background: color-mix(in srgb, currentColor 5%, transparent);
+  }
+  #root .skeleton::before {
+    --bone: color-mix(in srgb, currentColor 11%, transparent);
+    content: ""; position: absolute; inset-inline-start: 16px; top: 16px;
+    width: 42%; height: 10px; border-radius: 5px; background: var(--bone); box-shadow: 0 22px var(--bone);
+  }
+  #root .game.skeleton::before { top: 20px; box-shadow: 0 36px var(--bone), 0 64px var(--bone); }
+  #root main p.muted.pad[role="status"] { display: flex; align-items: baseline; gap: 12px; }
+  #root main p.muted.pad[role="status"]::before {
+    content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--rd-data);
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* The gradient is the travelling highlight itself; it moves by transform only. */
+  #root .skeleton::after {
+    content: ""; position: absolute; inset: 0; transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, currentColor 6%, transparent), transparent);
+    animation: rd-info-sweep 2.4s ease-in-out infinite;
+  }
+  #root main p.muted.pad[role="status"]::before { animation: rd-info-pulse 1.6s ease-in-out infinite; }
+  @keyframes rd-info-sweep { 60%, to { transform: translateX(100%); } }
+  @keyframes rd-info-pulse { 50% { opacity: .35; } }
+}

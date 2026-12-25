@@ -1,0 +1,355 @@
+/* Group catalogue IDs and legacy league labels by the SPORT_COLOR of their underlying sport. */
+@media screen {
+  main:has(.sport-banner[data-sport="football"]),
+  main:has(.sport-banner[data-sport="rugby-sevens"]),
+  main:has(.sport-banner[data-sport="athletics"]),
+  main:has(.sport-banner[data-sport="aussie-rules"]),
+  main:has(.sport-banner[data-sport="beach-soccer"]),
+  main:has(.sport-banner[data-sport="beach-volleyball"]),
+  main:has(.sport-banner[data-sport="bowls"]),
+  main:has(.sport-banner[data-sport="cycling"]),
+  main:has(.sport-banner[data-sport="field-hockey"]),
+  main:has(.sport-banner[data-sport="futsal"]),
+  main:has(.sport-banner[data-sport="gaelic-football"]),
+  main:has(.sport-banner[data-sport="gaelic-hurling"]),
+  main:has(.sport-banner[data-sport="kabaddi"]),
+  main:has(.sport-banner[data-sport="lacrosse"]),
+  main:has(.sport-banner[data-sport="netball"]),
+  main:has(.sport-banner[data-sport="squash"]),
+  main:has(.sport-banner[data-sport="wrestling"]),
+  main:has(.sport-banner[data-sport="padel"]),
+  main:has(.sport-banner[data-sport="pickleball"]),
+  main:has(.sport-banner[data-sport="kickboxing"]),
+  main:has(.sport-banner[data-sport="muay-thai"]),
+  main:has(.sport-banner[data-sport="judo"]),
+  main:has(.sport-banner[data-sport="swimming"]),
+  main:has(.sport-banner[data-sport="curling"]),
+  main:has(.sport-banner[data-sport="speed-skating"]),
+  main:has(.sport-banner[data-sport="other-sports"]),
+  main:has(.sport-banner[data-sport="soccer"]) { --rd-sport: #84CC16; }
+  main:has(.sport-banner[data-sport="basketball"]),
+  main:has(.sport-banner[data-sport="nba"]) { --rd-sport: #FB923C; }
+  main:has(.sport-banner[data-sport="tennis"]) { --rd-sport: #E879F9; }
+  main:has(.sport-banner[data-sport="cricket"]) { --rd-sport: #2DD4BF; }
+  main:has(.sport-banner[data-sport="american-football"]),
+  main:has(.sport-banner[data-sport="fifa-bots"]),
+  main:has(.sport-banner[data-sport="nba2k-bots"]),
+  main:has(.sport-banner[data-sport="simulated-reality"]),
+  main:has(.sport-banner[data-sport="soccer-srl"]),
+  main:has(.sport-banner[data-sport="tennis-srl"]),
+  main:has(.sport-banner[data-sport="cricket-srl"]),
+  main:has(.sport-banner[data-sport="specials"]),
+  main:has(.sport-banner[data-sport="nfl"]) { --rd-sport: #A78BFA; }
+  main:has(.sport-banner[data-sport="baseball"]),
+  main:has(.sport-banner[data-sport="mlb"]) { --rd-sport: #F87171; }
+  main:has(.sport-banner[data-sport="ice-hockey"]),
+  main:has(.sport-banner[data-sport="nhl"]),
+  main:has(.sport-banner[data-sport="khl"]),
+  main:has(.sport-banner[data-sport="alpine-skiing"]),
+  main:has(.sport-banner[data-sport="bandy"]),
+  main:has(.sport-banner[data-sport="biathlon"]),
+  main:has(.sport-banner[data-sport="cross-country"]),
+  main:has(.sport-banner[data-sport="ski-jumping"]),
+  main:has(.sport-banner[data-sport="hockey"]) { --rd-sport: #38BDF8; }
+  main:has(.sport-banner[data-sport="mma"]),
+  main:has(.sport-banner[data-sport="ufc"]) { --rd-sport: #FACC15; }
+  main:has(.sport-banner[data-sport="boxing"]) { --rd-sport: #EF4444; }
+  main:has(.sport-banner[data-sport="motorsports"]),
+  main:has(.sport-banner[data-sport="formula-1"]),
+  main:has(.sport-banner[data-sport="motorcycle-racing"]),
+  main:has(.sport-banner[data-sport="stock-car-racing"]) { --rd-sport: #F43F5E; }
+  main:has(.sport-banner[data-sport="rugby"]) { --rd-sport: #10B981; }
+  main:has(.sport-banner[data-sport="volleyball"]) { --rd-sport: #FDE047; }
+  main:has(.sport-banner[data-sport="golf"]) { --rd-sport: #4ADE80; }
+  main:has(.sport-banner[data-sport="handball"]) { --rd-sport: #FB7185; }
+  main:has(.sport-banner[data-sport="table-tennis"]) { --rd-sport: #F472B6; }
+  main:has(.sport-banner[data-sport="badminton"]) { --rd-sport: #A3E635; }
+  main:has(.sport-banner[data-sport="darts"]) { --rd-sport: #C084FC; }
+  main:has(.sport-banner[data-sport="snooker"]) { --rd-sport: #16A34A; }
+  main:has(.sport-banner[data-sport="floorball"]) { --rd-sport: #55D9A3; }
+  main:has(.sport-banner[data-sport="water-polo"]) { --rd-sport: #52CEDF; }
+  main:has(.sport-banner[data-sport="horse-racing"]) { --rd-sport: #D97706; }
+  main:has(.sport-banner[data-sport="greyhound-racing"]),
+  main:has(.sport-banner[data-sport="harness-racing"]) { --rd-sport: #FBBF24; }
+  main:has(.sport-banner[data-sport="esports"]),
+  main:has(.sport-banner[data-sport="cs2"]),
+  main:has(.sport-banner[data-sport="cs2-duels"]),
+  main:has(.sport-banner[data-sport="dota-2"]),
+  main:has(.sport-banner[data-sport="dota-2-duels"]),
+  main:has(.sport-banner[data-sport="league-of-legends"]),
+  main:has(.sport-banner[data-sport="valorant"]),
+  main:has(.sport-banner[data-sport="arena-of-valor"]),
+  main:has(.sport-banner[data-sport="call-of-duty"]),
+  main:has(.sport-banner[data-sport="king-of-glory"]),
+  main:has(.sport-banner[data-sport="mobile-legends"]),
+  main:has(.sport-banner[data-sport="starcraft-2"]),
+  main:has(.sport-banner[data-sport="warcraft-3"]),
+  main:has(.sport-banner[data-sport="wild-rift"]),
+  main:has(.sport-banner[data-sport="rainbow-six"]),
+  main:has(.sport-banner[data-sport="crossfire"]),
+  main:has(.sport-banner[data-sport="halo"]),
+  main:has(.sport-banner[data-sport="overwatch"]),
+  main:has(.sport-banner[data-sport="apex-legends"]),
+  main:has(.sport-banner[data-sport="age-of-empires"]),
+  main:has(.sport-banner[data-sport="rocket-league"]),
+  main:has(.sport-banner[data-sport="csgo-wingman"]),
+  main:has(.sport-banner[data-sport="chess"]),
+  main:has(.sport-banner[data-sport="fifa"]),
+  main:has(.sport-banner[data-sport="nba2k"]),
+  main:has(.sport-banner[data-sport="ecricket"]),
+  main:has(.sport-banner[data-sport="enhl"]),
+  main:has(.sport-banner[data-sport="madden"]) { --rd-sport: #22D3EE; }
+
+  /* Keep small type and selected controls legible even for the deepest reds. */
+  main#main[data-page="sports"] .sports-layout {
+    --sport-light: color-mix(in srgb, var(--rd-sport) 65%, white);
+    row-gap: clamp(14px, 1.6vw, 24px);
+  }
+
+  /* An angled photo edge keeps all type on a solid field, independent of the crop. */
+  #main[data-page="sports"] .sports-layout > .sport-banner {
+    --copy-width: 43%;
+    --cut: clamp(22px, 4vw, 56px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: clamp(200px, 20vw, 270px);
+    border-color: var(--rd-hair);
+    border-radius: var(--rd-r);
+    background: color-mix(in srgb, var(--rd-sport) 5%, var(--rd-ink));
+    box-shadow: var(--rd-shadow);
+  }
+
+  #main[data-page="sports"] .sport-banner::before,
+  #main[data-page="sports"] .sport-banner::after,
+  #main[data-page="sports"] .sport-banner-art::after {
+    content: none;
+  }
+
+  #main[data-page="sports"] .sports-layout :is(.sport-banner-art, .sport-banner-grid) {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: calc(100% - var(--copy-width));
+    height: 100%;
+    clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  #main[data-page="sports"] .sport-banner .sport-banner-grid {
+    background: var(--rd-sport);
+    transform: translateX(-4px);
+  }
+
+  #main[data-page="sports"] .sport-banner--no-art .sport-banner-grid {
+    display: none;
+  }
+
+  #main[data-page="sports"] .sport-banner-art img { filter: none; }
+
+  #main[data-page="sports"] .sport-banner .sport-banner-copy {
+    width: var(--copy-width);
+    align-content: center;
+    gap: clamp(12px, 1.25vw, 18px);
+    padding: clamp(22px, 2.6vw, 40px) 12px clamp(22px, 2.6vw, 40px) clamp(22px, 3vw, 46px);
+    overflow-wrap: anywhere;
+  }
+
+  #main[data-page="sports"] .sport-banner .sport-banner-copy h1 {
+    color: #f7faff;
+    font: 700 clamp(2rem, 5vw, 4.5rem)/1 var(--rd-display);
+    letter-spacing: -.045em;
+  }
+
+  #main[data-page="sports"] .sport-banner .sport-banner-eyebrow {
+    color: var(--sport-light);
+    font-weight: 650;
+    letter-spacing: .14em;
+  }
+
+  #main[data-page="sports"] .sport-banner-eyebrow::before {
+    width: 24px;
+    height: 3px;
+  }
+
+  #main[data-page="sports"] .sport-banner .sport-banner-brand {
+    background: var(--rd-ink);
+    color: white;
+    border-color: var(--rd-hair);
+  }
+
+  #main[data-page="sports"] .sport-banner-brand :is(b, svg),
+  #main[data-page="sports"] .sport-banner-live svg { color: var(--sport-light); }
+
+  #main[data-page="sports"] .sport-banner .sport-banner-live {
+    background: var(--rd-surface);
+    color: white;
+    border-color: #637898;
+    margin: 0;
+    max-width: 100%;
+    font-size: .875rem;
+  }
+
+  #main[data-page="sports"] .sport-banner-live > span { background: var(--rd-sport); }
+
+  #main[data-page="sports"] .sport-banner .sport-banner-live:hover {
+    background: var(--rd-raised);
+    border-color: var(--sport-light);
+  }
+
+  /* Finder only. Shared controls retain their base geometry and actions. */
+  #main[data-page="sports"] .games .filters {
+    background: var(--rd-surface);
+    border-color: var(--rd-hair);
+    border-radius: var(--rd-r);
+    container-type: inline-size;
+    gap: 12px;
+    padding: clamp(12px, 1.4vw, 20px);
+  }
+
+  #main[data-page="sports"] .picker-bar { gap: 10px; }
+  #main[data-page="sports"] .picker-bar > button { min-width: 0; overflow-wrap: anywhere; }
+
+  #main[data-page="sports"] .picker-bar input::placeholder {
+    color: #acbed6;
+    opacity: 1;
+  }
+
+  #main[data-page="sports"] .picker-bar .num,
+  #main[data-page="sports"] .picker-bar .search svg,
+  #main[data-page="sports"] .picker-options button span { color: var(--sport-light); }
+
+  #main[data-page="sports"] .picker-bar button[aria-expanded="true"] {
+    border-color: var(--sport-light);
+    background: var(--rd-raised);
+    color: white;
+  }
+
+  #main[data-page="sports"] .picker-menu { border-color: var(--rd-hair); }
+
+  #main[data-page="sports"] .picker-options,
+  #main[data-page="sports"] .games .filters > .chips {
+    padding: 4px;
+    margin: -4px;
+    gap: 8px;
+    scrollbar-color: #637898 var(--rd-ink);
+  }
+
+  #main[data-page="sports"] :is(.picker-menu, .picker-suggestions) button {
+    min-height: 44px;
+    color: #edf4ff;
+    background: var(--rd-ink);
+    border-color: var(--rd-hair);
+    border-radius: 8px;
+    line-height: 1.35;
+  }
+
+  #main[data-page="sports"] .picker-groups button {
+    background: var(--rd-raised);
+    font-weight: 650;
+  }
+
+  #main[data-page="sports"] :is(.picker-menu, .picker-suggestions) button:hover,
+  #main[data-page="sports"] .games .filters > .chips .chip:hover:not([aria-pressed="true"]) {
+    border-color: var(--sport-light);
+    background: var(--rd-raised);
+    color: white;
+  }
+
+  #main[data-page="sports"] .picker-menu button[aria-pressed="true"],
+  #main[data-page="sports"] .games .filters > .chips .chip[aria-pressed="true"] {
+    background: var(--sport-light);
+    border-color: var(--sport-light);
+    color: var(--rd-ink);
+    font-weight: 700;
+  }
+
+  #main[data-page="sports"] .picker-options button[aria-pressed="true"] span,
+  #main[data-page="sports"] .filters .chip[aria-pressed="true"] .count { color: inherit; }
+
+  /* CoveragePanel also mounts in operator diagnostics. Keep the per-row --c. */
+  #main details.coverage > summary {
+    color: #f7faff;
+    gap: 10px;
+    overflow-wrap: anywhere;
+  }
+
+  #main details.coverage > summary::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    flex: none;
+    border: solid var(--rd-data);
+    border-width: 2px 2px 0 0;
+    transform: rotate(45deg);
+  }
+
+  #main details.coverage[open] > summary::before { transform: rotate(135deg); }
+  #main .coverage .cov-list { gap: 12px; margin-top: 16px; }
+
+  #main .coverage .cov-row {
+    background: var(--rd-surface);
+    color: #f7faff;
+    padding: 16px;
+    border: 1px solid var(--rd-hair);
+    border-inline-start: 3px solid var(--c);
+    border-radius: 10px;
+  }
+
+  #main .coverage .cov-row.on { background: var(--rd-raised); border-color: var(--c); }
+  #main .coverage .cov-head { align-items: center; margin-bottom: 8px; }
+  #main .coverage .cov-state { background: var(--rd-ink); padding: 4px 8px; border-radius: 5px; }
+  #main .coverage .cov-row p.fine { color: #c4d1e4; line-height: 1.55; }
+  #main .coverage .cov-events li { padding-block: 9px; border-top: 1px solid var(--rd-hair); }
+  #main .coverage .cov-events .num { color: var(--rd-data); font-variant-numeric: tabular-nums; }
+  #main .coverage .cov-events a { color: #b6daff; text-decoration: underline; }
+
+  #main[data-page="sports"] :is(.sport-banner, .filters) :focus-visible,
+  #main details.coverage :focus-visible {
+    outline: 2px solid white;
+    outline-offset: 2px;
+  }
+
+  /* The sidebar can leave the finder narrower than the viewport suggests. */
+  @container (max-width: 690px) {
+    #main[data-page="sports"] .games .picker-bar .search { flex-basis: 100%; }
+    #main[data-page="sports"] .picker-bar > button { flex: 1 1 38%; }
+  }
+
+  @media (min-width: 901px) {
+    /* Keep the ball under the hoop in the shallow desktop crop. */
+    #main[data-page="sports"] .sport-banner-art img[src$="/nba.webp"] {
+      object-position: 35% 66%;
+    }
+  }
+
+  @media (max-width: 650px) {
+    #main[data-page="sports"] .sports-layout > .sport-banner {
+      --copy-width: 54%;
+      min-height: 150px;
+    }
+
+    #main[data-page="sports"] .sport-banner .sport-banner-copy {
+      padding: 18px 6px 18px 14px;
+      gap: 14px;
+    }
+
+    #main[data-page="sports"] .sport-banner .sport-banner-copy h1 {
+      font-size: clamp(1.55rem, 6.4vw, 2.5rem);
+    }
+
+    #main[data-page="sports"] .sport-banner:is([data-sport="nhl"], [data-sport="nba"],
+      [data-sport="nfl"], [data-sport="ufc"], [data-sport="mma"], [data-sport="all"]) h1 {
+      font-size: clamp(2.25rem, 10vw, 3rem);
+    }
+
+    #main[data-page="sports"] .sport-banner .sport-banner-live {
+      font-size: .8rem;
+      gap: 6px;
+      padding-inline: 10px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    #main[data-page="sports"] :is(.picker-menu, .picker-suggestions) button {
+      transition: border-color var(--rd-fast), background-color var(--rd-fast);
+    }
+  }
+}

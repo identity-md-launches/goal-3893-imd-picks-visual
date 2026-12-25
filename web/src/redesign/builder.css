@@ -1,0 +1,228 @@
+/* Redesign · selection builder. Slip and RemovePick (games.tsx), My Picks (#/picks), the Stake slip (#/stake),
+   TierTable and PayTerms (tiers.tsx). Appearance only. Every selector starts at #main so it wins over the older
+   rules (styles.css, sports-surfaces.css, researchRequest.css) whatever the load order. Shared buttons, fields,
+   cards, chips, notes and dialogs are left to base.css; only their placement inside this surface is set here. */
+
+#main {
+  --bd-pad: 20px;
+  --bd-edge: color-mix(in srgb, var(--rd-data) 45%, var(--rd-hair)); /* 3:1 boundary for fields and remove buttons */
+  --bd-line: color-mix(in srgb, var(--rd-hair) 70%, var(--rd-raised));
+  --bd-soft: #C9D4E3;
+}
+
+/* ---------- The slip: a ticket ---------- */
+#main .slip {
+  position: relative; display: grid; gap: 16px; min-width: 0;
+  padding: var(--bd-pad); border: 1px solid var(--rd-hair); border-top: 3px solid var(--rd-sport);
+  border-radius: var(--rd-r); background: var(--rd-surface); box-shadow: var(--rd-shadow);
+}
+#main .slip-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; }
+#main .slip-head h2 { font-family: var(--rd-display); font-size: 1.2rem; font-weight: 650; letter-spacing: -.02em; line-height: 1.2; }
+#main .slip-count {
+  display: inline-flex; align-items: center; min-height: 28px; padding: 2px 12px;
+  border: 1px solid var(--rd-hair); border-radius: 999px; background: var(--rd-raised);
+  font: 650 .875rem/1.2 var(--rd-display); font-variant-numeric: tabular-nums; color: var(--rd-data); white-space: nowrap;
+}
+#main .slip .meter { height: 6px; border-radius: 3px; background: var(--rd-raised); overflow: hidden; }
+#main .slip .meter span { display: block; height: 100%; border-radius: 3px; background: var(--rd-sport); transition: none; }
+
+/* One row per pick: league, event, time and closing countdown, then its own remove button. */
+#main .slip .slip-list { display: grid; gap: 0; max-height: 46vh; overflow: auto; margin: 0; padding: 0; list-style: none;
+  border-block: 1px solid var(--bd-line); scrollbar-width: thin; scrollbar-color: var(--rd-hair) transparent; }
+#main .slip .slip-game {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 4px 12px 12px; border: 0; border-left: 3px solid var(--rd-sport); border-radius: 0;
+  background: transparent; opacity: 1;
+}
+#main .slip .slip-game + .slip-game { border-top: 1px dashed var(--bd-line); }
+#main .slip .slip-info { display: grid; gap: 2px; min-width: 0; flex: 1; overflow-wrap: anywhere; }
+#main .slip .slip-info .league,
+#main .pick-row .league,
+#main .pick-disclosure .league {
+  font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+}
+#main .slip .slip-info > .block { font-size: .95rem; font-weight: 600; line-height: 1.35; margin: 0; color: #fff; }
+#main .slip .slip-info > .fine { color: var(--muted); }
+/* Left out of the price: marked by the low accent and a dashed rule, kept readable (no fading). */
+#main .slip .slip-game.stale { border-left: 3px dashed var(--rd-low); }
+#main .slip .slip-game.stale .slip-info > .block { color: var(--bd-soft); text-decoration: line-through; text-decoration-color: var(--rd-low); }
+#main .slip .slip-game.stale .slip-info > .fine { color: var(--rd-low); }
+
+/* RemovePick: one quiet, clearly labelled control per pick. */
+#main .remove-pick {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px; flex: none;
+  min-height: 44px; min-width: 44px; padding: 0 12px;
+  border: 1px solid var(--bd-edge); border-radius: 10px; background: transparent;
+  color: var(--rd-low); font: 650 .8125rem/1.2 var(--font-body); cursor: pointer;
+}
+#main .remove-pick span { color: inherit; font-size: 1rem; }
+#main .remove-pick:active { background: color-mix(in srgb, var(--rd-low) 22%, transparent); }
+@media (hover: hover) {
+  #main .remove-pick:hover { border-color: var(--rd-low); background: color-mix(in srgb, var(--rd-low) 12%, transparent); }
+}
+
+#main .slip .slip-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+#main .slip .slip-tools button { min-height: 44px; padding-inline: 8px; color: var(--bd-soft); white-space: nowrap; }
+#main .slip .q-field { display: grid; gap: 6px; }
+#main .slip .q-field textarea {
+  width: 100%; min-height: 80px; resize: vertical; padding: 10px 12px;
+  border: 1px solid var(--bd-edge); border-radius: 10px; background: var(--rd-ink); color: #fff; font: inherit;
+}
+
+/* The tear line: perforation and notches separate the picks from what they cost. */
+#main .slip .price {
+  position: relative; display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px;
+  margin-top: 6px; padding-top: 20px; border-top: 2px dashed var(--rd-hair);
+}
+#main .slip .price::before,
+#main .slip .price::after {
+  content: ""; position: absolute; top: -10px; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--rd-ink); border: 1px solid var(--rd-hair);
+}
+#main .slip .price::before { left: calc(-1 * var(--bd-pad) - 10px); }
+#main .slip .price::after { right: calc(-1 * var(--bd-pad) - 10px); }
+#main .slip .price > span:first-child { font-size: .8125rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--bd-soft); }
+#main .slip .total {
+  font-family: var(--rd-display); font-size: clamp(1.9rem, 1.6rem + 1vw, 2.35rem); font-weight: 700;
+  line-height: 1.05; letter-spacing: -.02em; color: var(--rd-data); font-variant-numeric: tabular-nums;
+}
+
+/* The single primary action closes the ticket. */
+#main .slip .btn { min-height: 44px; white-space: normal; line-height: 1.25; }
+#main .slip .btn.primary.block { width: 100%; min-height: 52px; padding-block: 12px; border-radius: 12px; font-size: 1rem; font-weight: 700; }
+#main .slip .save-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid var(--bd-line); }
+#main .slip .save-row input { flex: 1 1 140px; min-width: 0; }
+
+/* ---------- TierTable: the three price tiers, current one lit ---------- */
+#main .tiers { display: grid; gap: 8px; }
+#main .tier-table { width: 100%; border-collapse: separate; border-spacing: 0 4px; }
+#main .tier-table caption { padding-bottom: 4px; text-align: start; font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+#main .tier-table th,
+#main .tier-table td {
+  padding: 8px 12px; text-align: start; font-weight: 400; color: var(--muted);
+  background: var(--rd-ink); border-block: 1px solid var(--rd-hair);
+}
+#main .tier-table th { border-left: 1px solid var(--rd-hair); border-radius: 10px 0 0 10px; white-space: nowrap; }
+#main .tier-table td:last-child { border-right: 1px solid var(--rd-hair); border-radius: 0 10px 10px 0; text-align: end; }
+#main .tier-table td.num { font-family: var(--rd-display); font-weight: 650; white-space: nowrap; color: var(--bd-soft); font-variant-numeric: tabular-nums; }
+#main .tier-table tr.on th,
+#main .tier-table tr.on td { color: #fff; background: color-mix(in srgb, var(--rd-data) 14%, var(--rd-surface)); border-color: var(--rd-data); }
+#main .tier-table tr.on th { box-shadow: inset 3px 0 0 var(--rd-data); font-weight: 600; }
+#main .tier-table tr.on td.num { color: var(--rd-data); }
+#main .tier-table tr.on td.fine { color: #fff; font-weight: 600; }
+#main .tiers.compact .tier-table th,
+#main .tiers.compact .tier-table td { padding-block: 6px; }
+#main .tiers > p.fine { color: var(--bd-soft); }
+
+/* ---------- PayTerms ---------- */
+#main details.terms { padding: 0 14px; border: 1px solid var(--rd-hair); border-radius: 10px; background: var(--rd-ink); }
+#main details.terms > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px;
+  font-weight: 600; color: #fff; cursor: pointer; list-style: none;
+}
+#main details.terms > summary::-webkit-details-marker { display: none; }
+#main details.terms > summary::after {
+  content: ""; flex: none; width: 8px; height: 8px; margin-right: 4px;
+  border: solid var(--rd-data); border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+#main details.terms[open] > summary::after { transform: rotate(225deg); }
+#main details.terms[open] { padding-bottom: 14px; }
+#main details.terms > p { margin-top: 8px; line-height: 1.5; color: var(--bd-soft); }
+
+/* ---------- My Picks (#/picks) ---------- */
+#main .pick-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+#main .pick-row > div { display: grid; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
+#main .pick-row h3 { font-family: var(--rd-display); font-size: 1.1rem; font-weight: 650; letter-spacing: -.015em; line-height: 1.25; }
+#main .mobile-picks {
+  margin: 0; padding: 0; list-style: none; overflow: hidden;
+  border: 1px solid var(--rd-hair); border-left: 3px solid var(--rd-sport); border-radius: var(--rd-r); background: var(--rd-surface);
+}
+#main .mobile-pick { padding: 10px 12px; }
+#main .mobile-pick + .mobile-pick { border-top: 1px dashed var(--bd-line); }
+#main .pick-disclosure .pick-name { font-size: .95rem; font-weight: 600; line-height: 1.4; color: #fff; }
+#main .pick-disclosure::after { border-color: var(--rd-data); }
+
+/* ---------- Stake slip (#/stake) ---------- */
+#main .stake-page { width: min(100%, 52rem); margin-inline: auto; }
+#main .stake-heading { display: grid; gap: 10px; padding: 8px 0 4px; }
+#main .stake-heading h1 { font-family: var(--rd-display); letter-spacing: -.02em; line-height: 1.15; }
+#main .stake-heading p { max-width: 66ch; line-height: 1.55; color: var(--bd-soft); }
+#main .stake-box {
+  display: grid; gap: 16px; min-width: 0; margin-block: 16px; padding: clamp(16px, 3vw, 26px);
+  border: 1px solid var(--rd-hair); border-radius: var(--rd-r); background: var(--rd-surface);
+}
+#main .stake-box h2 { font-family: var(--rd-display); font-size: clamp(1.15rem, 1rem + .6vw, 1.4rem); letter-spacing: -.015em; line-height: 1.3; }
+#main .stake-box > p, #main .stake-box .fine { line-height: 1.5; }
+#main .stake-box :is(input[type=text], input[type=search], input:not([type]), textarea, select) {
+  width: 100%; padding: 11px 12px; border: 1px solid var(--bd-edge); border-radius: 10px;
+  background: var(--rd-ink); color: #fff; font: inherit; font-size: max(1rem, 16px); line-height: 1.4;
+}
+#main .stake-reference { padding: 14px 16px; border-left: 3px solid var(--rd-data); border-radius: 0 10px 10px 0; background: var(--rd-raised); }
+#main .stake-unlisted { border-color: var(--rd-hair); background: var(--rd-surface); }
+/* Secondary on this page: the ticket's order button stays the only filled action once picks exist. */
+#main .stake-unlisted .btn.primary { justify-self: start; border: 1px solid var(--bd-edge); background: transparent; color: #fff; box-shadow: none; }
+#main .stake-section-title { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; }
+#main .stake-section-title > span {
+  padding: 2px 12px; border: 1px solid var(--rd-hair); border-radius: 999px; background: var(--rd-raised);
+  font: 650 .875rem/1.6 var(--rd-display); font-variant-numeric: tabular-nums; color: var(--rd-data);
+}
+
+/* Each imported pick is a ticket row; its state shows on the left edge. */
+#main .stake-item {
+  display: grid; gap: 8px; min-width: 0; padding: 12px 14px; overflow-wrap: anywhere;
+  border: 1px solid var(--rd-hair); border-left: 3px solid var(--rd-mid); border-radius: 10px; background: var(--rd-ink);
+}
+#main .stake-item.stake-ready { border-left-color: var(--rd-high); }
+#main .stake-item.stake-closed,
+#main .stake-item.stake-excluded { border-left-style: dashed; border-left-color: var(--rd-low); background: var(--rd-ink); }
+#main .stake-item.stake-excluded strong { color: var(--bd-soft); }
+#main .stake-item-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: nowrap; gap: 10px; }
+#main .stake-box label.stake-check { display: flex; align-items: center; gap: 10px; }
+#main .stake-check input { flex: 0 0 auto; width: 20px; height: 20px; margin: 0; accent-color: var(--rd-high); }
+#main .stake-choice { font-weight: 600; color: var(--rd-high); }
+#main .stake-x {
+  flex: 0 0 44px; width: 44px; min-height: 44px; padding: 0; border: 1px solid var(--bd-edge); border-radius: 10px;
+  background: transparent; color: var(--rd-low); font: 600 1.3rem/1 var(--font-body); cursor: pointer;
+}
+#main .stake-x:active { background: color-mix(in srgb, var(--rd-low) 22%, transparent); }
+@media (hover: hover) {
+  #main .stake-x:hover { border-color: var(--rd-low); background: color-mix(in srgb, var(--rd-low) 12%, transparent); }
+}
+#main .stake-edit { padding-top: 4px; }
+#main .stake-edit-btn { justify-self: start; min-height: 32px; }
+
+/* The order box is the ticket's stub: price large, one filled action. */
+#main .stake-order { border-top: 3px solid var(--rd-sport); background: var(--rd-surface); box-shadow: var(--rd-shadow); }
+#main .stake-order .stake-section-title { padding-bottom: 14px; border-bottom: 2px dashed var(--rd-hair); }
+#main .stake-price {
+  font-family: var(--rd-display); font-size: clamp(1.7rem, 1.4rem + 1vw, 2.2rem); font-weight: 700;
+  line-height: 1.05; letter-spacing: -.02em; color: var(--rd-data); font-variant-numeric: tabular-nums;
+}
+#main .stake-order .stake-actions .btn.primary { min-height: 52px; padding-inline: 22px; border-radius: 12px; font-size: 1rem; font-weight: 700; }
+
+/* ---------- Focus ---------- */
+#main :is(.slip, .pick-row, .mobile-picks, .stake-page, .tiers, details.terms) :focus-visible,
+#main details.terms > summary:focus-visible {
+  outline: 2px solid var(--rd-data); outline-offset: 2px;
+}
+
+/* ---------- Narrow screens (390 px and up) ---------- */
+@media (max-width: 699px) {
+  #main { --bd-pad: 16px; }
+  #main .slip .slip-game { padding-left: 10px; }
+  #main .tiers.compact .tier-table th,
+  #main .tiers.compact .tier-table td { padding-inline: 8px; }
+  #main .stake-item { padding: 10px 12px; }
+  #main .stake-actions > .btn { width: 100%; }
+}
+
+/* ---------- Motion, only when welcome ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  #main .slip .meter span { transition: width var(--rd-slow) cubic-bezier(.2, .7, .2, 1); }
+  #main .slip .slip-game,
+  #main .stake-item { animation: bd-in var(--rd-slow) cubic-bezier(.2, .7, .2, 1) both; }
+  #main .remove-pick,
+  #main .stake-x,
+  #main details.terms > summary::after { transition: background-color var(--rd-fast) ease, border-color var(--rd-fast) ease, transform var(--rd-fast) ease; }
+  @keyframes bd-in { from { opacity: 0; transform: translateY(4px); } }
+}

@@ -1,0 +1,127 @@
+/* IMD PICKS redesign — account surface: Dashboard (#/mine, #/research), MyResearch, ResearchIndex,
+   OrderList, Receipt, PaidReportRow, Notify, notification panel, EscrowOrders rows.
+   Scoped to main[data-page="mine"|"research"] and .bell-*; no load-order dependency (specificity >= styles.css). */
+
+:is(main[data-page="mine"], main[data-page="research"]) > .page-h,
+:is(main[data-page="mine"], main[data-page="research"]) .page-h {
+  font-family: var(--rd-display, inherit);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+/* Summary on top: the dashboard stat tiles */
+:is(main[data-page="mine"], main[data-page="research"]) .stats {
+  gap: 12px;
+  margin-block: 8px 24px;
+}
+:is(main[data-page="mine"], main[data-page="research"]) .stats > * {
+  background: var(--rd-surface, #0F1A2B);
+  border: 1px solid var(--rd-hair, #26364F);
+  border-radius: var(--rd-r, 14px);
+  padding: 16px 18px;
+  border-top: 3px solid var(--rd-sport, #40E5AC);
+}
+:is(main[data-page="mine"], main[data-page="research"]) .stats .num {
+  color: var(--rd-data, #6CB4FF);
+  font-variant-numeric: tabular-nums;
+}
+
+/* History: scannable rows */
+:is(main[data-page="mine"], main[data-page="research"]) ul.history { gap: 8px; }
+:is(main[data-page="mine"], main[data-page="research"]) .history > .hist-row {
+  background: var(--rd-surface, #0F1A2B);
+  border: 1px solid var(--rd-hair, #26364F);
+  border-left: 3px solid var(--rd-hair, #26364F);
+  border-radius: var(--rd-r, 14px);
+  padding: 14px 18px;
+  box-shadow: none;
+}
+:is(main[data-page="mine"], main[data-page="research"]) .history > .hist-row:has(.badge.s1) { border-left-color: var(--rd-high, #40E5AC); }
+:is(main[data-page="mine"], main[data-page="research"]) .history > .hist-row:has(.badge.s2) { border-left-color: var(--rd-mid, #F2C14E); }
+:is(main[data-page="mine"], main[data-page="research"]) .history > .hist-row:has(.badge.s3) { border-left-color: var(--rd-low, #FF8A80); }
+:is(main[data-page="mine"], main[data-page="research"]) .history > .hist-row:hover { background: var(--rd-raised, #182740); }
+:is(main[data-page="mine"], main[data-page="research"]) .hist-row .hist-main > span:first-child {
+  font-weight: 650;
+  color: #EAF1FB;
+}
+:is(main[data-page="mine"], main[data-page="research"]) .hist-row .hist-main .fine {
+  color: #A9B8CC; /* >= 7:1 on --rd-surface */
+  font-variant-numeric: tabular-nums;
+}
+:is(main[data-page="mine"], main[data-page="research"]) a.hist-main:hover > span:first-child { color: var(--rd-sport, #40E5AC); }
+:is(main[data-page="mine"], main[data-page="research"]) a.hist-main:focus-visible {
+  outline: 2px solid var(--rd-sport, #40E5AC);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+:is(main[data-page="mine"], main[data-page="research"]) .hist-row .badge {
+  flex: none;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+:is(main[data-page="mine"], main[data-page="research"]) .paid-report { row-gap: 10px; }
+
+/* Receipt: a document */
+:is(main[data-page="mine"], main[data-page="research"]) .card:has(> .ledger) {
+  background: var(--rd-surface, #0F1A2B);
+  border: 1px solid var(--rd-hair, #26364F);
+  border-radius: var(--rd-r, 14px);
+  padding: 22px 24px;
+  border-top: 1px dashed var(--rd-hair, #26364F);
+  box-shadow: var(--rd-shadow, none);
+}
+:is(main[data-page="mine"], main[data-page="research"]) .card:has(> .ledger) > h2 {
+  font-size: 13px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #A9B8CC;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rd-hair, #26364F);
+  margin: 0 0 8px;
+}
+:is(main[data-page="mine"], main[data-page="research"]) .ledger { gap: 0; }
+:is(main[data-page="mine"], main[data-page="research"]) .ledger > li {
+  padding: 10px 0;
+  border-bottom: 1px dotted var(--rd-hair, #26364F);
+  font-variant-numeric: tabular-nums;
+  flex-wrap: wrap;
+}
+:is(main[data-page="mine"], main[data-page="research"]) .ledger > li > span:last-child {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+:is(main[data-page="mine"], main[data-page="research"]) .card:has(> .ledger) > .fine {
+  margin-top: 14px;
+  color: #A9B8CC;
+  line-height: 1.55;
+}
+
+/* Notification bell and panel (header, any page) */
+.bell-wrap .bell:hover { border-color: var(--rd-hair, #26364F); background: var(--rd-surface, #0F1A2B); }
+.bell-wrap .bell:focus-visible { outline: 2px solid var(--rd-sport, #40E5AC); outline-offset: 2px; }
+.bell-wrap .bell-n { background: var(--rd-low, #FF8A80); color: #1A0605; }
+.bell-wrap .bell-pop {
+  background: var(--rd-raised, #182740);
+  border: 1px solid var(--rd-hair, #26364F);
+  border-radius: var(--rd-r, 14px);
+  box-shadow: var(--rd-shadow, 0 12px 32px #0008);
+  padding: 14px;
+}
+.bell-wrap .bell-pop .ledger > li { padding: 8px 0; border-bottom: 1px solid var(--rd-hair, #26364F); }
+.bell-wrap .bell-pop .ledger > li:last-child { border-bottom: 0; }
+
+@media (max-width: 639.98px) {
+  :is(main[data-page="mine"], main[data-page="research"]) .history > .hist-row { padding: 12px 14px; flex-wrap: wrap; }
+  :is(main[data-page="mine"], main[data-page="research"]) .card:has(> .ledger) { padding: 18px 16px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(main[data-page="mine"], main[data-page="research"]) .history > .hist-row { transition: background-color var(--rd-fast, .15s) ease, border-color var(--rd-fast, .15s) ease; }
+  .bell-wrap .bell-pop { animation: rd-acct-pop var(--rd-fast, .15s) ease-out; }
+  @keyframes rd-acct-pop { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+}
